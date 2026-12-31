@@ -6,12 +6,13 @@ window.taoPDF = q => {
   const chu=(t,x,y,o={})=>{D.setFont(F,o.b?'bold':'normal');D.setFontSize(o.s||10);D.setTextColor(...(o.c||MUC));D.text(t,x,y,{align:o.a||'left',maxWidth:o.w,lineHeightFactor:1.35})};
   const tien=n=>Math.round(n).toString().replace(/\B(?=(\d{3})+$)/g,'.');
   // dau trang
-  D.setFillColor(...XANH);D.rect(0,0,W,31,'F');
-  chu(q.ct.ten,L,14,{b:1,s:17,c:[255,255,255]});chu(q.ct.phapNhan,L,20.5,{s:9.5,c:[255,255,255]});
-  chu(['Zalo, điện thoại: '+q.ct.dienThoai,q.ct.diaChi].filter(Boolean).join('   |   '),L,26.5,{s:9.5,c:[255,255,255]});
-  chu('BÁO GIÁ',R,16,{b:1,s:22,a:'right',c:[255,255,255]});chu('Số: '+q.so,R,22.5,{s:9.5,a:'right',c:[255,255,255]});chu('Ngày '+q.ngay,R,27.5,{s:9.5,a:'right',c:[255,255,255]});
+  D.setFillColor(...XANH);D.rect(0,0,W,37,'F');const X=L+31,Tr=[255,255,255];
+  D.addImage(LOGO,'PNG',L,5,27,27,'logo','FAST');
+  chu(q.ct.ten,X,12.5,{b:1,s:14,c:Tr});chu(q.ct.phapNhan,X,18.5,{s:9,c:Tr});
+  if(q.ct.diaChi)chu('Địa chỉ: '+q.ct.diaChi,X,24.2,{s:9,c:Tr});chu('Điện thoại: '+q.ct.dienThoai,X,29.9,{s:9,c:Tr});
+  chu('BÁO GIÁ',R,13.5,{b:1,s:20,a:'right',c:Tr});chu('Số: '+q.so,R,20,{s:9,a:'right',c:Tr});chu('Ngày '+q.ngay,R,25,{s:9,a:'right',c:Tr});
   // khach
-  let y=39;const dong=(n,v,x,w)=>{chu(n,x,y,{s:9,c:NHAT});const a=D.setFont(F,'bold').setFontSize(10.5).splitTextToSize(v||'................................',w);chu(a,x,y+5.5,{b:1,s:10.5});return a.length*5};
+  let y=45;const dong=(n,v,x,w)=>{chu(n,x,y,{s:9,c:NHAT});const a=D.setFont(F,'bold').setFontSize(10.5).splitTextToSize(v||'................................',w);chu(a,x,y+5.5,{b:1,s:10.5});return a.length*5};
   let h=Math.max(dong('Khách hàng',q.kh.ten,L,82),dong('Điện thoại',q.kh.sdt,110,80));y+=h+7;
   h=Math.max(dong('Địa chỉ lắp đặt',q.kh.diaChi,L,82),q.kh.nhanVien?dong('Người báo giá',q.kh.nhanVien,110,80):0);y+=h+7;
   // bang
