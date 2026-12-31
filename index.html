@@ -97,7 +97,7 @@ input,textarea{width:100%;min-height:52px;padding:10px 14px;border:2px solid var
 <p class="note">Có ảnh mẫu hoặc bản vẽ thì gửi kèm trong Zalo.</p></section></div>
 <section id="khoihinh"><h2>Hình ảnh tủ (nếu cần)</h2><p class="note" style="margin:0 0 10px">Điền số đo, chọn màu là thấy hình tủ. Lưu ảnh về máy hoặc kèm vào báo giá.</p>
 <button type="button" class="db" id="taohinh" style="margin-top:0">Tạo hình ảnh tủ</button>
-<label class="tick" for="kemhinh"><input id="kemhinh" type="checkbox"><span><b>Kèm hình tủ vào báo giá</b><small>Vẽ các tủ bếp, tủ quần áo đã có số đo</small></span></label></section>
+<label class="tick" for="kemhinh"><input id="kemhinh" type="checkbox"><span><b>Kèm hình tủ vào báo giá</b><small>Mỗi tủ 2 ảnh: khung chưa lắp cánh và đã lắp cánh có tính giá</small></span></label></section>
 <section id="khoigio"><h2>Các món trong báo giá</h2><div id="gio"></div><p id="giot" role="status" class="note"></p>
 <button type="button" class="db them" id="chonthem">+ Chọn thêm tủ khác</button><button type="button" class="db" id="lamlai">Làm lại từ đầu</button></section>
 <style>
@@ -232,7 +232,7 @@ const MAU=[["AC 02","don","#c1c1c1"],["AC 03","don","#dadee0"],["AC 04","da","#c
 const SO_HINH=MAU.length;
 const O=['ten','sdt','diachi','nv','ghichu','mota'];
 const aoMoi=()=>({r:'',c:'',s:'',n:'1',l:'Ecoplast',canh:'',kieu:'mo',sau:'50',nk:'',ma:'',trong:null})
-const KIEU_AO={mo:'cánh mở',lua:'cánh lùa',ko:'không cánh'},giaAo=t=>(CAI_DAT.tuAo.find(x=>x[0]===t.l)||CAI_DAT.tuAo[0])[1],gia1Ao=t=>{const g=giaAo(t)[t.sau]||null;return !g||t.kieu!=='ko'?g:CAI_DAT.botKhongCanh===null?null:Math.max(0,g-CAI_DAT.botKhongCanh)},
+const KIEU_AO={mo:'cánh mở',lua:'cánh lùa'},giaAo=t=>(CAI_DAT.tuAo.find(x=>x[0]===t.l)||CAI_DAT.tuAo[0])[1],gia1Ao=t=>{const g=giaAo(t)[t.sau]||null;return !g||t.kieu!=='ko'?g:CAI_DAT.botKhongCanh===null?null:Math.max(0,g-CAI_DAT.botKhongCanh)},
   // c: số ngăn có sẵn, sl: số ngăn sẽ làm, them: số ngăn tính thêm tiền
   soNk=t=>{const ko=t.kieu==='ko',c=ko?0:Math.max(0,parseInt(t.canh)||0),k=parseInt(t.nk),sl=k>=0?k:c;return {ko,c,sl,them:(c||ko)&&k>c?k-c:0,thieu:!ko&&!c&&k>0}},sauAo=t=>t.sau==='khac'?doMet(t.s):+t.sau/100;
 const giMoi=()=>({l:'0',c:'',k:'0',nk:'',ph:false,n:'1'});
@@ -311,7 +311,7 @@ function oDo(){for(const g of['tren','duoi'])$(g).innerHTML=S[g].map((v,i)=>`<di
 function tabs(){const k=tinh();$('tab').innerHTML=TAB.map(([v,t])=>`<button type="button" role="tab" id="t-${v}" data-tab="${v}" aria-selected="${S.tab===v}">${t}<small${k[v]?'':' hidden'}>Đã điền</small></button>`).join('');for(const [v] of TAB)$('p-'+v).hidden=S.tab!==v;$('khoihinh').hidden=S.tab!=='bep'&&S.tab!=='ao';$('dv').style.display=$('dvl').style.display=S.tab==='gi'?'none':''}
 function ao(){const nut=(i,f,v,on,b,p)=>`<button type="button" data-aof="${f}" data-v="${esc(v)}" data-i="${i}" aria-pressed="${on}"><b>${b}</b>${p?`<small>${p}</small>`:''}</button>`;
   $('dsao').innerHTML=S.ao.map((t,i)=>{const G=giaAo(t),ds=Object.keys(G);return `<div class="tu"><header>Tủ ${i+1}${S.ao.length>1?`<button type="button" data-xoa="${i}">Xóa</button>`:''}</header>
-  <span class="lab">Kiểu cánh</span><div class="pick ba3">${nut(i,'kieu','mo',t.kieu==='mo','Cánh mở','')+nut(i,'kieu','lua',t.kieu==='lua','Cánh lùa','')+nut(i,'kieu','ko',t.kieu==='ko','Không cánh','')}</div>
+  <span class="lab">Kiểu cánh</span><div class="pick">${nut(i,'kieu','mo',t.kieu==='mo','Cánh mở','')+nut(i,'kieu','lua',t.kieu==='lua','Cánh lùa','')}</div>
   <span class="lab">Loại nhựa</span><div class="pick ba3">${CAI_DAT.tuAo.map(([n])=>nut(i,'l',n,t.l===n,esc(n),'')).join('')}</div>
   <span class="lab">Độ sâu tủ</span><div class="pick">${ds.map(k=>nut(i,'sau',k,t.sau===k,k+' cm',(x=>x===null?CHO:tien(x)+'/m²')(gia1Ao({...t,sau:k})))).join('')+nut(i,'sau','khac',t.sau==='khac','Sâu khác',CHO)}</div>
   <span class="lab">Màu tủ</span>${nutMau('data-mauao',i,t.ma)}
@@ -348,7 +348,7 @@ function lamLai(){const b=$('lamlai');if(tinh().d.length&&!henXoa){b.textContent
   clearTimeout(henXoa);henXoa=0;b.textContent='Làm lại từ đầu';S.gio=[];S.kemHinh=false;Object.assign(S,mucRong());soatAo();tat();$('loi').textContent='';$('giot').textContent='Đã xóa hết các món. Thông tin khách vẫn giữ.';lenDau()}
 /* ---------- Hình tủ 3D ---------- */
 let mo3=false,song=null,mayAnh=null,viTri=0,henV=0;
-const nap3D=(()=>{let p;return()=>p||(p=new Promise((a,b)=>{const e=document.createElement('script');e.src='thu-vien/ve3d.js?v=13';e.onload=a;e.onerror=b;document.body.append(e)}).catch(e=>{p=null;throw e}))})();
+const nap3D=(()=>{let p;return()=>p||(p=new Promise((a,b)=>{const e=document.createElement('script');e.src='thu-vien/ve3d.js?v=14';e.onload=a;e.onerror=b;document.body.append(e)}).catch(e=>{p=null;throw e}))})();
 const gioi=(x,a,b)=>Math.min(b,Math.max(a,x)),goiVan={},vanMa=c=>{const i=timMa(c);return i>=0&&i<SO_HINH?c:''},moVan=async c=>{if(!c.van)return c;const n=Math.floor(timMa(c.van)/12);try{return {...c,van:(await (goiVan[n]||(goiVan[n]=fetch('thu-vien/van/g'+n+'.json').then(r=>r.json()).catch(e=>{delete goiVan[n];throw e}))))[c.van]}}catch(e){return {...c,van:'',mau:MAU[timMa(c.van)][2]}}},mm=x=>Math.round(x*1000);
 const DAY=.018,CHAN=.08;
 const soCanhVe=(t,w)=>gioi(parseInt(t.canh)||Math.max(t.kieu==='lua'?2:1,Math.round(w/(t.kieu==='lua'?.9:.5))),t.kieu==='lua'?2:1,20);
@@ -403,7 +403,7 @@ function veO(){const bep=S.tab==='bep',o=(id,l,du,i,v)=>`<div><label class="lab"
   $('vo').innerHTML=`<div class="pick" style="margin-top:8px">${nut('data-vloai','ao',!bep,'Tủ quần áo')+nut('data-vloai','bep',bep,'Tủ bếp')}</div>`+(bep?
     `<div class="ba" style="grid-template-columns:1fr 1fr">${o('v-tr','Tủ trên dài','data-do="tren"',0,S.tren[0])+o('v-du','Tủ dưới dài','data-do="duoi"',0,S.duoi[0])}</div>${S.tren.length>1||S.duoi.length>1?'<p class="note">Tủ nhiều cạnh được vẽ duỗi thẳng.</p>':''}${S.loai==='dac'?`<span class="lab">Màu khung</span><div class="pick ba3">${NHOM.khung.map(([v,x])=>`<button type="button" data-g="khung" data-v="${v}" aria-pressed="${S.khung===v}"><b>${x}</b></button>`).join('')}</div>`:''}<span class="lab">Màu cánh</span>${nutMau('data-maubep',1,S[khoaMa()])}`
     :(S.ao.length>1?`<span class="lab">Tủ số</span><div class="pick ba3">${S.ao.map((_,j)=>nut('data-vso',j,j===i,'Tủ '+(j+1))).join('')}</div>`:'')+`<div class="ba">${[['r','Rộng'],['c','Cao'],...(t.sau==='khac'?[['s','Sâu']]:[]),...(t.kieu==='ko'?[]:[['canh','Số cánh']]),['nk','Ngăn kéo']].map(([f,n])=>o('v-'+f,n,`data-ao="${f}"`,i,t[f])).join('')}</div>
-    <span class="lab">Kiểu cánh</span><div class="pick ba3">${af('kieu','mo',t.kieu==='mo','Cánh mở')+af('kieu','lua',t.kieu==='lua','Cánh lùa')+af('kieu','ko',t.kieu==='ko','Không cánh')}</div><span class="lab">Màu tủ</span>${nutMau('data-mauao',i,t.ma)}
+    <span class="lab">Kiểu cánh</span><div class="pick">${af('kieu','mo',t.kieu==='mo','Cánh mở')+af('kieu','lua',t.kieu==='lua','Cánh lùa')}</div><span class="lab">Màu tủ</span>${nutMau('data-mauao',i,t.ma)}
     <span class="lab">Loại nhựa</span><div class="pick ba3">${CAI_DAT.tuAo.map(([n])=>af('l',n,t.l===n,esc(n))).join('')}</div><span class="lab">Độ sâu tủ</span><div class="pick ba3">${Object.keys(giaAo(t)).map(k=>af('sau',k,t.sau===k,k+' cm')).join('')+af('sau','khac',t.sau==='khac','Khác')}</div>${veTrong(t)}`);henVe()}
 async function moVe(so=-1){if(S.tab!=='bep')S.tab='ao';viTri=so>=0?so:Math.max(0,S.ao.findIndex(t=>doMet(t.r)&&doMet(t.c)));mo3=so>=0;$('vtt').textContent='Đang vẽ...';$('bangve').showModal();veO();$('vo').scrollTop=0;if(so>=0)$('vo').querySelector('.tr3').scrollIntoView({block:'start'});
   try{await nap3D();if(!song){song=TuBaD($('v3d'));let p=null,k=null;const c=$('v3d'),vt=e=>{const b=c.getBoundingClientRect();return [e.clientX-b.left,e.clientY-b.top,b.width,b.height]},ve=async()=>{const h=hinhDang();await song.dat(await moVan({...h,mo:mo3,chon:k}));ktSong()};
@@ -417,12 +417,19 @@ async function moVe(so=-1){if(S.tab!=='bep')S.tab='ao';viTri=so>=0?so:Math.max(0
     coVe();henVe()}catch(e){song=null;$('vtt').textContent='Máy này chưa vẽ được hình. Kiểm tra mạng hoặc mở bằng Chrome.'}}
 async function chupHinh(c,W,H,g3){await nap3D();if(!mayAnh)mayAnh=TuBaD(document.createElement('canvas'));mayAnh.co(W,H);if(g3)mayAnh.goc(...g3);else mayAnh.goc(-.42,.13);await mayAnh.dat(await moVan(c));mayAnh.ve();await document.fonts.load('700 20px "Be Vietnam Pro"').catch(()=>{});
   const v=document.createElement('canvas');v.width=W;v.height=H;const g=v.getContext('2d');g.drawImage(mayAnh.canvas,0,0,W,H);mayAnh.kichThuoc(g,W,H,W/40);return v}
-async function luuHinh(){const b=$('luuhinh');b.disabled=true;b.textContent='Đang lưu...';$('vtt').textContent='';try{const c={...hinhDang(),mo:mo3},v=await chupHinh(c,1600,1200,song?.layGoc()),o=document.createElement('canvas');o.width=1600;o.height=1350;const g=o.getContext('2d');g.drawImage(v,0,0);g.fillStyle='#0b5a2b';g.fillRect(0,1200,1600,150);g.fillStyle='#fff';g.textBaseline='middle';let x=40;
-    try{const l=new Image();l.src='thu-vien/logo.png';await l.decode();g.drawImage(l,30,1215,120,120);x=176}catch(e){}
-    const viet=(t,y,s,d,w)=>{do g.font=`${d} ${s}px "Be Vietnam Pro", sans-serif`;while(g.measureText(t).width>w&&--s>16);g.fillText(t,x,y)};viet(c.ten+', '+c.so,1250,34,700,1600-x-40);viet('Nội Thất Nhựa Hoàng Giang, 0888 125 999. Hình minh họa.',1304,28,400,1600-x-40);
+/* Mỗi tủ có 2 ảnh: khung chưa lắp cánh (số đo lọt lòng) và đã lắp cánh (cách tính tiền) */
+function chuGiaAo(t){const w=doMet(t.r),h=doMet(t.c);if(!w||!h)return 'Hình mẫu, chưa có số đo';const g=gia1Ao(t),n=Math.max(1,parseInt(t.n)||1),m=w*h*n,K=soNk(t),x=K.them*n,dau=`${so(w)} × ${so(h)} m${n>1?' × '+n+' tủ':''} = ${so(m)} m²`;if(!g)return dau+', '+CHO.charAt(0).toLowerCase()+CHO.slice(1);
+  const a=m*g,b=x*CAI_DAT.nganKeoAo;return `${dau} × ${tien(g)} = ${tien(a)}`+(x?` + ${x} ngăn kéo thêm ${tien(b)} = ${tien(a+b)}`:'')}
+function chuGiaBep(){const d=tinh1().d.filter(x=>/^Tủ (trên|dưới)/.test(x[0]));return d.length?d.map(x=>x[0].replace(/ \(.*/,'')+' '+x[1].replace('/m','')).join(' + ')+' = '+tien(d.reduce((s,x)=>s+x[2],0)):'Hình mẫu, chưa có số đo'}
+const boAnh=(h,gia)=>h.kieu==='ko'?[{c:{...h,ct:true},t1:h.ten,t2:gia}]:[{c:{...h,kc:true,ct:true},t1:'Khung chưa lắp cánh: '+h.ten,t2:h.so+'. Số trong khung nền trắng là lọt lòng (mm)'},{c:h,t1:'Đã lắp cánh: '+h.ten,t2:'Tính giá: '+gia}];
+async function veAnh(a,g3){const v=await chupHinh(a.c,1200,900,g3),o=document.createElement('canvas');o.width=1200;o.height=1010;const g=o.getContext('2d');g.drawImage(v,0,0);g.fillStyle='#0b5a2b';g.fillRect(0,900,1200,110);g.fillStyle='#fff';g.textBaseline='middle';
+  [[a.t1,935,29,700],[a.t2,977,27,400]].forEach(([t,y,s,d])=>{do g.font=`${d} ${s}px "Be Vietnam Pro", sans-serif`;while(g.measureText(t).width>1140&&--s>13);g.fillText(t,30,y)});return o}
+async function luuHinh(){const b=$('luuhinh');b.disabled=true;b.textContent='Đang lưu...';$('vtt').textContent='';try{const ds=boAnh(hinhDang(),S.tab==='bep'?chuGiaBep():chuGiaAo(S.ao[viTri])),cao=1010*ds.length,o=document.createElement('canvas');o.width=1200;o.height=cao+100;const g=o.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,1200,cao+100);
+    for(let i=0;i<ds.length;i++)g.drawImage(await veAnh(ds[i],song?.layGoc()),0,i*1010+(i?0:0));
+    let x=30;try{const l=new Image();l.src='thu-vien/logo.png';await l.decode();g.drawImage(l,26,cao+8,84,84);x=126}catch(e){}g.fillStyle='#17211c';g.textBaseline='middle';g.font='700 28px "Be Vietnam Pro", sans-serif';g.fillText('Nội Thất Nhựa Hoàng Giang, 0888 125 999. Hình minh họa.',x,cao+50);
     const f=await new Promise(a=>o.toBlob(a,'image/jpeg',.92));await luuTep(new File([f],'Hinh-tu-'+maSo().so.slice(3)+'.jpg',{type:'image/jpeg'}),'ảnh');$('vtt').textContent=$('tt').textContent}catch(e){$('vtt').textContent='Chưa lưu được ảnh. Bấm lại để thử.'}b.disabled=false;b.textContent='Lưu ảnh tủ'}
-async function hinhKem(){const ds=[];let dem=0;for(const m of [...S.gio,{}])voiMuc(m,()=>{if(cong(S.tren)||cong(S.duoi))ds.push(hinhBep());S.ao.forEach(t=>{if(doMet(t.r)&&doMet(t.c)){const h=hinhAo(t);h.ten=h.ten.replace('Tủ quần áo','Tủ quần áo số '+ ++dem+',');ds.push(h)}})});
-  const ra=[];for(const c of ds.slice(0,8))ra.push({url:(await chupHinh(c,1200,900)).toDataURL('image/jpeg',.86),ten:c.ten+', '+c.so});return ra}
+async function hinhKem(){const ds=[];let dem=0;for(const m of [...S.gio,{}])voiMuc(m,()=>{if(cong(S.tren)||cong(S.duoi))ds.push(...boAnh(hinhBep(),chuGiaBep()));S.ao.forEach(t=>{if(doMet(t.r)&&doMet(t.c)){const h=hinhAo(t);h.ten=h.ten.replace('Tủ quần áo','Tủ quần áo số '+ ++dem+',');ds.push(...boAnh(h,chuGiaAo(t)))}})});
+  const ra=[];for(const a of ds.slice(0,16)){const v=await veAnh(a);ra.push({url:v.toDataURL('image/jpeg',.86),ten:'',ti:v.height/v.width})}return ra}
 function tat(){nut();oDo();pk();ao();gi();tk();tabs();O.forEach(i=>$(i).value=S[i]);$('coc').checked=S.coc;$('kemhinh').checked=!!S.kemHinh;tongKet()}
 document.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;const d=b.dataset,tv=b.closest('#vo');
@@ -466,7 +473,7 @@ function duLieu(k){
     nhom:k.nhom.map(([t,ds])=>[t,ds.map(([ten,,c,m])=>({ten:m.t||ten,quyCach:m.q,dv:m.dv,sl:m.sl===''?'':so(m.sl),gia:m.g,tien:c}))]),tong:k.tong,choGia:k.cho,bangChu:docTien(k.tong),
     ghiChu:[...gc,...CAI_DAT.ghiChuPDF,cauCoc(k),...bh,S.ghichu.trim()&&'Yêu cầu của khách: '+S.ghichu.trim()].filter(Boolean)};
 }
-const napTV=(()=>{let p;const js=u=>new Promise((a,b)=>{const e=document.createElement('script');e.src=u+'?v=11';e.onload=a;e.onerror=b;document.body.append(e)});return()=>p||(p=(async()=>{await js('thu-vien/jspdf.js');await js('thu-vien/autotable.js');await js('thu-vien/phong-chu.js');await js('thu-vien/logo.js');await js('thu-vien/pdf.js');await js('thu-vien/anh.js')})().catch(e=>{p=null;throw e}))})();
+const napTV=(()=>{let p;const js=u=>new Promise((a,b)=>{const e=document.createElement('script');e.src=u+'?v=14';e.onload=a;e.onerror=b;document.body.append(e)});return()=>p||(p=(async()=>{await js('thu-vien/jspdf.js');await js('thu-vien/autotable.js');await js('thu-vien/phong-chu.js');await js('thu-vien/logo.js');await js('thu-vien/pdf.js');await js('thu-vien/anh.js')})().catch(e=>{p=null;throw e}))})();
 let tep=null,anh=null,luu=null,ma=maSo();
 const trongClaude=!!window.claude?.use,laIOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),trongApp=/zalo|; wv\)|fban|fbav/i.test(navigator.userAgent);
 if(trongClaude)window.claude.use('downloads').then(x=>luu=x);
