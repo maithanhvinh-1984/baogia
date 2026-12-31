@@ -344,7 +344,7 @@ function lamLai(){const b=$('lamlai');if(tinh().d.length&&!henXoa){b.textContent
   clearTimeout(henXoa);henXoa=0;b.textContent='Làm lại từ đầu';S.gio=[];S.kemHinh=false;Object.assign(S,mucRong());soatAo();tat();$('loi').textContent='';$('giot').textContent='Đã xóa hết các món. Thông tin khách vẫn giữ.';lenDau()}
 /* ---------- Hình tủ 3D ---------- */
 let mo3=false,song=null,mayAnh=null,viTri=0,henV=0;
-const nap3D=(()=>{let p;return()=>p||(p=new Promise((a,b)=>{const e=document.createElement('script');e.src='thu-vien/ve3d.js?v=11';e.onload=a;e.onerror=b;document.body.append(e)}).catch(e=>{p=null;throw e}))})();
+const nap3D=(()=>{let p;return()=>p||(p=new Promise((a,b)=>{const e=document.createElement('script');e.src='thu-vien/ve3d.js?v=12';e.onload=a;e.onerror=b;document.body.append(e)}).catch(e=>{p=null;throw e}))})();
 const gioi=(x,a,b)=>Math.min(b,Math.max(a,x)),goiVan={},vanMa=c=>{const i=timMa(c);return i>=0&&i<SO_HINH?c:''},moVan=async c=>{if(!c.van)return c;const n=Math.floor(timMa(c.van)/12);try{return {...c,van:(await (goiVan[n]||(goiVan[n]=fetch('thu-vien/van/g'+n+'.json').then(r=>r.json()).catch(e=>{delete goiVan[n];throw e}))))[c.van]}}catch(e){return {...c,van:'',mau:MAU[timMa(c.van)][2]}}},mm=x=>Math.round(x*1000);
 function hinhAo(t){const w=gioi(doMet(t.r)||2.4,.3,9),h=gioi(doMet(t.c)||2.4,.4,4),lua=t.kieu==='lua',canh=gioi(parseInt(t.canh)||Math.max(lua?2:1,Math.round(w/(lua?.9:.5))),lua?2:1,20);
   return {loai:'ao',w,h,d:gioi(sauAo(t)||.6,.2,1.2),canh,kieu:t.kieu,nk:gioi(soNk(t).c?soNk(t).co:canh,0,60),van:vanMa(t.ma),ten:'Tủ quần áo '+KIEU_AO[t.kieu]+', nhựa '+t.l+mauAo(t),so:`${mm(w)} × ${mm(h)} × ${mm(gioi(sauAo(t)||.6,.2,1.2))}mm, ${canh} cánh`}}
