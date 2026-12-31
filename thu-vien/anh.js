@@ -1,7 +1,7 @@
 // Tạo ảnh báo giá (PNG, một tấm dọc) dễ đọc trên điện thoại. Dữ liệu vào giống taoPDF
 window.taoAnh = async q => {
   if(!window.__bvp)window.__bvp=Promise.all([['400','thuong'],['700','dam']].map(async([w,k])=>{const f=new FontFace('BVP','url(data:font/ttf;base64,'+PHONG_CHU[k]+')',{weight:w});await f.load();document.fonts.add(f)})).catch(e=>{window.__bvp=null;throw e});
-  await window.__bvp;const lg=new Image();lg.src=LOGO;await lg.decode();
+  await window.__bvp;const lg=new Image();lg.src=LOGO;await lg.decode();const hi=[];for(const h of q.hinh||[]){const i=new Image();i.src=h.url;await i.decode();hi.push([i,h.ten])}
   const W=1080,L=56,R=W-56,XANH='#0b5a2b',MINT='#dcf3e4',MUC='#17211c',NHAT='#5f6e65',KE='#c9d2cd',TRANG='#fff';
   const cv=document.createElement('canvas');cv.width=W;cv.height=10;let c=cv.getContext('2d');
   const tien=n=>Math.round(n).toString().replace(/\B(?=(\d{3})+$)/g,'.'),so=(s,b)=>c.font=(b?700:400)+' '+s+'px BVP, sans-serif';
@@ -28,6 +28,7 @@ window.taoAnh = async q => {
     if(q.choGia)y+=chu('Tổng cộng chưa gồm các mục ghi "Báo sau".',L,y,{s:27});
     const muc=(t,ds)=>{if(!ds||!ds.length)return;y+=26;y+=chu(t,L,y,{s:32,b:1,m:XANH})+4;ds.forEach(x=>{c.fillStyle=XANH;c.beginPath();c.arc(L+8,y+20,5,0,7);c.fill();y+=chu(x,L+30,y,{s:27})+8})};
     muc('Ghi chú',q.ghiChu);muc('Khuyến nghị',q.khuyenNghi);
+    if(hi.length){y+=26;y+=chu('Hình minh họa',L,y,{s:32,b:1,m:XANH})+8;hi.forEach(([i,t])=>{const h=(R-L)*i.height/i.width;c.drawImage(i,L,y,R-L,h);y+=h+10;y+=chu(t,L,y,{s:26,m:NHAT})+22})}
     return y+50};
   const h=ve();cv.height=Math.ceil(h);c=cv.getContext('2d');o(0,0,W,h,TRANG);ve();
   return new Promise((a,b)=>cv.toBlob(x=>x?a(x):b(new Error('anh')),'image/png'));
