@@ -348,9 +348,10 @@ function lamLai(){const b=$('lamlai');if(tinh().d.length&&!henXoa){b.textContent
   clearTimeout(henXoa);henXoa=0;b.textContent='Làm lại từ đầu';S.gio=[];S.kemHinh=false;Object.assign(S,mucRong());soatAo();tat();$('loi').textContent='';$('giot').textContent='Đã xóa hết các món. Thông tin khách vẫn giữ.';lenDau()}
 /* ---------- Hình tủ 3D ---------- */
 let mo3=0,song=null,mayAnh=null,viTri=0,henV=0;
-const nap3D=(()=>{let p;return()=>p||(p=new Promise((a,b)=>{const e=document.createElement('script');e.src='thu-vien/ve3d.js?v=17';e.onload=a;e.onerror=b;document.body.append(e)}).catch(e=>{p=null;throw e}))})();
+const nap3D=(()=>{let p;return()=>p||(p=new Promise((a,b)=>{const e=document.createElement('script');e.src='thu-vien/ve3d.js?v=18';e.onload=a;e.onerror=b;document.body.append(e)}).catch(e=>{p=null;throw e}))})();
 const gioi=(x,a,b)=>Math.min(b,Math.max(a,x)),goiVan={},vanMa=c=>{const i=timMa(c);return i>=0&&i<SO_HINH?c:''},moVan=async c=>{if(!c.van)return c;const n=Math.floor(timMa(c.van)/12);try{return {...c,van:(await (goiVan[n]||(goiVan[n]=fetch('thu-vien/van/g'+n+'.json').then(r=>r.json()).catch(e=>{delete goiVan[n];throw e}))))[c.van]}}catch(e){return {...c,van:'',mau:MAU[timMa(c.van)][2]}}},mm=x=>Math.round(x*1000);
-const CHAN=.08;
+// chân tủ: thanh chân 7cm + tấm đáy 2cm
+const CHAN=.07,DAY_TU=CHAN+.02;
 // tấm nhựa Ecoplast và Penco dày 20mm, ECO+ 18mm
 const dayTam=t=>t.l==='ECO+'?.018:.02;
 // tấm đỉnh thấp hơn mép trên của hồi: tủ lùa 15mm, tủ cánh mở 60mm
@@ -359,29 +360,36 @@ const soCanhVe=(t,w)=>gioi(parseInt(t.canh)||Math.max(t.kieu==='lua'?2:1,Math.ro
 function chiaNk(ds,rong,tong){const con=tong-ds.reduce((s,k)=>s+(k.nk??0),0),trong=ds.map((k,i)=>k.nk==null?i:-1).filter(i=>i>=0);if(!trong.length)return;trong.forEach(i=>ds[i].nk=0);const cot=i=>Math.max(1,Math.round(rong[i]/.5));for(let q=Math.max(0,con);q>0;q--){let b=trong[0];for(const i of trong)if(ds[i].nk/cot(i)<ds[b].nk/cot(b)-.001)b=i;ds[b].nk++}}
 /* Trả về cách chia khoang theo mét: tự chia, hoặc theo phần khách đã chỉnh (co giãn theo số đo tủ) */
 function trongAo(t,w,h){const n=soCanhVe(t,w),tong=soNk(t).c||t.kieu==='ko'||t.nk!==''?soNk(t).sl:n;let v,k;
-  if(t.trong){const a=w/t.trong.w,b=h/t.trong.h;v=t.trong.v.map(x=>x*a);k=t.trong.k.map(x=>({ke:x.ke.map(y=>gioi(y*b,CHAN+dayTam(t)*1.5,h-hutDinh(t)-dayTam(t)*1.5)),treo:!!x.treo,nk:x.nk??null}))}
+  if(t.trong){const a=w/t.trong.w,b=h/t.trong.h;v=t.trong.v.map(x=>x*a);k=t.trong.k.map(x=>({ke:x.ke.map(y=>gioi(y*b,DAY_TU+dayTam(t)/2,h-hutDinh(t)-dayTam(t)*1.5)),treo:!!x.treo,nk:x.nk??null}))}
   else{const kh=t.kieu==='lua'?n:t.kieu==='ko'?Math.max(1,Math.round(w/.9)):Math.ceil(n/2);v=Array.from({length:kh-1},(_,i)=>t.kieu==='mo'?(i+1)*2*w/n:(i+1)*w/kh);k=Array.from({length:kh},()=>({ke:[],treo:false,nk:null}))}
   const mep=[0,...v,w],rong=k.map((_,i)=>mep[i+1]-mep[i]);chiaNk(k,rong,tong);
-  if(!t.trong){const noc=h>1.95?h-hutDinh(t)-.42:h;k.forEach((x,i)=>{const yk=CHAN+dayTam(t)+(x.nk?Math.ceil(x.nk/Math.max(1,Math.round(rong[i]/.5)))*.2:0);if(i%2)for(let y=yk+.36;y<noc-.2;y+=.36)x.ke.push(y);else x.treo=true;if(noc<h)x.ke.push(noc)})}
+  if(!t.trong){const noc=h>1.95?h-hutDinh(t)-.42:h;k.forEach((x,i)=>{const yk=DAY_TU+(x.nk?Math.ceil(x.nk/Math.max(1,Math.round(rong[i]/.5)))*.2:0);if(i%2)for(let y=yk+.36;y<noc-.2;y+=.36)x.ke.push(y);else x.treo=true;if(noc<h)x.ke.push(noc)})}
   return {v,k}}
 const doTu=t=>[gioi(doMet(t.r)||2.4,.3,9),gioi(doMet(t.c)||2.4,.4,4)];
 // lấy bản chỉnh riêng để sửa
 function suaTrong(t){const [w,h]=doTu(t),g=trongAo(t,w,h);t.trong={w,h,v:g.v,k:g.k};return t.trong}
 const lotLong=(t,g,i,w)=>(i<g.v.length?g.v[i]-dayTam(t)/2:w-dayTam(t))-(i?g.v[i-1]+dayTam(t)/2:dayTam(t));
 function doiVach(t,i,x){const g=suaTrong(t);g.v[i]=gioi(x,(i?g.v[i-1]:0)+.15,(i<g.v.length-1?g.v[i+1]:g.w)-.15)}
-function doiKe(t,i,j,y){const g=suaTrong(t),ke=g.k[i].ke;ke[j]=gioi(y,CHAN+dayTam(t)*2.5,g.h-hutDinh(t)-dayTam(t)*2.5)}
-// khoảng cách từ mép dưới tấm đỉnh xuống mặt trên vách ngang (tự đảo ngược được: tim vách <-> khoảng cách)
-const tuDinh=(t,h,x)=>h-hutDinh(t)-dayTam(t)*1.5-x;
+// Vách ngang đo lọt lòng: từ mép dưới của tấm phía trên (tấm đỉnh hoặc vách trên) xuống mặt trên của vách
+const HO=.03,thuTu=ke=>ke.map((_,j)=>j).sort((a,b)=>ke[b]-ke[a]);
+function mepTren(t,g,i,j,h){const ke=g.k[i].ke,o=thuTu(ke),q=o.indexOf(j);return q?ke[o[q-1]]-dayTam(t)/2:h-hutDinh(t)-dayTam(t)}
+const cachTren=(t,g,i,j,h)=>mepTren(t,g,i,j,h)-dayTam(t)/2-g.k[i].ke[j];
+const matDay=(t,g,i)=>DAY_TU+(g.k[i].nk?Math.ceil(g.k[i].nk/Math.max(1,Math.round(lotLong(t,g,i,g.w)/.5)))*.2+.012+dayTam(t)/2:0);
+// kéo trên hình: chỉ vách đó đi, không vượt qua vách trên và vách dưới
+function doiKe(t,i,j,x){const g=suaTrong(t),D=dayTam(t),ke=g.k[i].ke,o=thuTu(ke),q=o.indexOf(j),tr=mepTren(t,g,i,j,g.h),du=q<o.length-1?ke[o[q+1]]+D/2:matDay(t,g,i);ke[j]=tr-D/2-gioi(x,HO,Math.max(HO,tr-D-HO-du))}
+// gõ số: các vách bên dưới dời theo để giữ nguyên khoảng cách, hết chỗ thì dồn lại sát đáy
+function datKe(t,i,j,x){const g=suaTrong(t),D=dayTam(t),ke=g.k[i].ke,o=thuTu(ke),q=o.indexOf(j),n=o.length,day=matDay(t,g,i),tr=mepTren(t,g,i,j,g.h),thap=r=>day+HO+D/2+(n-1-r)*(D+HO),moi=Math.max(thap(q),tr-D/2-Math.max(HO,x)),lech=moi-ke[j];
+  for(let r=q;r<n;r++)ke[o[r]]=Math.max(thap(r),ke[o[r]]+lech)}
 const hienDo=m=>S.dv==='mm'?String(Math.round(m*1000)):S.dv==='cm'?String(Math.round(m*1000)/10).replace('.',','):String(Math.round(m*1000)/1000).replace('.',',');
 const docDo=x=>{const v=parseFloat(String(x).replace(/\s/g,'').replace(/^(\d{1,2})\.(\d{3})$/,'$1$2').replace(',','.'));return v>0?v/(S.dv==='mm'?1000:S.dv==='cm'?100:1):0};
 function veTrong(t){const [w,h]=doTu(t),g=trongAo(t,w,h),bt=(a,b,c='')=>`<button type="button" data-tr="${a}" ${c}>${b}</button>`;
-  return `<h3 class="tr3">Bên trong tủ</h3><p class="note" style="margin:0">Trên hình: kéo vách để đổi số đo, kéo số để đổi chỗ số. Hoặc sửa số đo (${S.dv==='m'?'mét':S.dv}) ở đây. Vách ngang đo từ mép dưới tấm đỉnh xuống mặt trên vách.</p>
+  return `<h3 class="tr3">Bên trong tủ</h3><p class="note" style="margin:0">Trên hình: kéo vách để đổi số đo, kéo số để đổi chỗ số. Hoặc sửa số đo (${S.dv==='m'?'mét':S.dv}) ở đây. Vách ngang đo từ mép dưới của tấm phía trên xuống mặt trên vách. Gõ số thì các vách bên dưới dời theo.</p>
   <div class="hq"><b>Số khoang</b><span class="qty">${bt('kh:-1','−','aria-label="Bớt khoang"')}<output>${g.k.length}</output>${bt('kh:1','+','aria-label="Thêm khoang"')}</span></div>
   <div class="hn">${bt('deu','Chia đều khoang')}${bt('goc','Về mặc định')}</div>`+g.k.map((k,i)=>`<div class="tu"><header>Khoang ${i+1}</header>
   <div class="hq"><label for="tr-w${i}">Rộng lọt lòng</label><input id="tr-w${i}" data-trv="w:${i}" inputmode="decimal" autocomplete="off" value="${hienDo(lotLong(t,g,i,w))}"${g.k.length<2?' disabled':''}></div>
   <div class="hq"><b>Ngăn kéo</b><span class="qty">${bt('nk:'+i+':-1','−','aria-label="Bớt ngăn kéo"')}<output>${k.nk}</output>${bt('nk:'+i+':1','+','aria-label="Thêm ngăn kéo"')}</span></div>
   <div class="hq"><b>Thanh treo đồ</b>${bt('treo:'+i,k.treo?'Có ✓':'Không',`class="tg" aria-pressed="${k.treo}"`)}</div>
-  ${k.ke.map((y,j)=>[y,j]).sort((a,b)=>b[0]-a[0]).map(([y,j],q)=>`<div class="hq"><label for="tr-n${i}-${j}">Vách ngang ${q+1}, cách tấm đỉnh</label><span class="hx"><input id="tr-n${i}-${j}" data-trv="n:${i}:${j}" inputmode="decimal" autocomplete="off" value="${hienDo(tuDinh(t,h,y))}">${bt('xoa:'+i+':'+j,'Xóa','class="do"')}</span></div>`).join('')}
+  ${k.ke.map((y,j)=>[y,j]).sort((a,b)=>b[0]-a[0]).map(([y,j],q)=>`<div class="hq"><label for="tr-n${i}-${j}">Vách ngang ${q+1}, cách ${q?'vách '+q:'tấm đỉnh'}</label><span class="hx"><input id="tr-n${i}-${j}" data-trv="n:${i}:${j}" inputmode="decimal" autocomplete="off" value="${hienDo(cachTren(t,g,i,j,h))}">${bt('xoa:'+i+':'+j,'Xóa','class="do"')}</span></div>`).join('')}
   ${bt('them:'+i,'+ Thêm vách ngang','class="add"')}</div>`).join('')}
 function bamTrong(a){const t=S.ao[viTri],[v,i,d]=a.split(':');if(v==='goc'){t.trong=null;t.nhan={};if(soNk(t).sl!==soNk(t).c&&!soNk(t).them)t.nk='';return}
   const g=suaTrong(t),I=+i;
@@ -391,9 +399,9 @@ function bamTrong(a){const t=S.ao[viTri],[v,i,d]=a.split(':');if(v==='goc'){t.tr
   if(v==='nk')g.k[I].nk=gioi(g.k[I].nk+ +d,0,12);
   if(v==='nk'||v==='kh')t.nk=String(g.k.reduce((s,k)=>s+k.nk,0));
   if(v==='xoa')g.k[I].ke.splice(+d,1);
-  if(v==='them'&&g.k[I].ke.length<14){const k=g.k[I],cot=Math.max(1,Math.round(lotLong(t,g,I,g.w)/.5)),m=[CHAN+dayTam(t)+Math.ceil(k.nk/cot)*.2,...k.ke,g.h-hutDinh(t)-dayTam(t)].sort((a,b)=>a-b);let b=1;for(let q=2;q<m.length;q++)if(m[q]-m[q-1]>m[b]-m[b-1])b=q;k.ke.push((m[b]+m[b-1])/2)}}
-function nhapTrong(e){const t=S.ao[viTri],[v,i,j]=e.dataset.trv.split(':'),x=docDo(e.value),I=+i;if(x){const g=suaTrong(t);if(v==='n')doiKe(t,I,+j,tuDinh(t,g.h,x));else if(I<g.v.length)doiVach(t,I,(I?g.v[I-1]+dayTam(t)/2:dayTam(t))+x+dayTam(t)/2);else doiVach(t,I-1,g.w-dayTam(t)-x-dayTam(t)/2)}tongKet();
-  const [w,h]=doTu(t),g=trongAo(t,w,h);$('vo').querySelectorAll('[data-trv]').forEach(o=>{if(o===document.activeElement&&o!==e)return;const [v,i,j]=o.dataset.trv.split(':');o.value=hienDo(v==='w'?lotLong(t,g,+i,w):tuDinh(t,h,g.k[i].ke[j]))})}
+  if(v==='them'&&g.k[I].ke.length<14){const k=g.k[I],cot=Math.max(1,Math.round(lotLong(t,g,I,g.w)/.5)),m=[DAY_TU+Math.ceil(k.nk/cot)*.2,...k.ke,g.h-hutDinh(t)-dayTam(t)].sort((a,b)=>a-b);let b=1;for(let q=2;q<m.length;q++)if(m[q]-m[q-1]>m[b]-m[b-1])b=q;k.ke.push((m[b]+m[b-1])/2)}}
+function nhapTrong(e){const t=S.ao[viTri],[v,i,j]=e.dataset.trv.split(':'),x=docDo(e.value),I=+i;if(x){const g=suaTrong(t);if(v==='n')datKe(t,I,+j,x);else if(I<g.v.length)doiVach(t,I,(I?g.v[I-1]+dayTam(t)/2:dayTam(t))+x+dayTam(t)/2);else doiVach(t,I-1,g.w-dayTam(t)-x-dayTam(t)/2)}tongKet();
+  const [w,h]=doTu(t),g=trongAo(t,w,h);$('vo').querySelectorAll('[data-trv]').forEach(o=>{if(o===document.activeElement&&o!==e)return;const [v,i,j]=o.dataset.trv.split(':');o.value=hienDo(v==='w'?lotLong(t,g,+i,w):cachTren(t,g,+i,+j,h))})}
 function hinhAo(t){const [w,h]=doTu(t),ko=t.kieu==='ko',canh=ko?1:soCanhVe(t,w),d=gioi(sauAo(t)||.6,.2,1.2);
   return {loai:'ao',day:dayTam(t),hut:hutDinh(t),w,h,d,canh,kieu:t.kieu,trong:trongAo(t,w,h),nhan:t.nhan||{},van:vanMa(t.ma),ten:'Tủ quần áo '+KIEU_AO[t.kieu]+', nhựa '+t.l+mauAo(t),so:`${mm(w)} × ${mm(h)} × ${mm(d)}mm`+(ko?'':`, ${canh} cánh`)}}
 function hinhBep(){let tr=cong(S.tren),du=cong(S.duoi);if(!tr&&!du)tr=du=2.4;const eco=S.loai==='eco',c=eco?S.maeco:S.ma;
@@ -419,7 +427,7 @@ async function moVe(so=-1){if(S.tab!=='bep')S.tab='ao';viTri=so>=0?so:Math.max(0
         if(!k){song.xoay((e.clientX-p[0])*.008,(e.clientY-p[1])*.006);p=[e.clientX,e.clientY];ktSong();return}
         const o=song.diem(k,...vt(e)),t=S.ao[viTri];if(!o)return;const tron=x=>Math.round(x*200)/200;
         if(k.loai==='v'){doiVach(t,k.i,tron(o.x));const g=t.trong;$('vtt').textContent=`Khoang ${k.i+1}: ${hienDo(lotLong(t,g,k.i,g.w))}, khoang ${k.i+2}: ${hienDo(lotLong(t,g,k.i+1,g.w))} ${S.dv}`}
-        else{const H=doTu(t)[1];doiKe(t,k.i,k.j,tuDinh(t,H,tron(tuDinh(t,H,o.y))));$('vtt').textContent=`Vách ngang cách tấm đỉnh ${hienDo(tuDinh(t,H,t.trong.k[k.i].ke[k.j]))} ${S.dv}`}ve()};
+        else{const H=doTu(t)[1];G=trongAo(t,...doTu(t));doiKe(t,k.i,k.j,tron(mepTren(t,G,k.i,k.j,H)-dayTam(t)/2-o.y));$('vtt').textContent=`Cách ${thuTu(t.trong.k[k.i].ke)[0]===k.j?'tấm đỉnh':'vách trên'} ${hienDo(cachTren(t,t.trong,k.i,k.j,H))} ${S.dv}`}ve()};
       c.onpointerup=c.onpointercancel=()=>{const co=k;p=k=null;if(co){tongKet();veO()}}}
     coVe();henVe()}catch(e){song=null;$('vtt').textContent='Máy này chưa vẽ được hình. Kiểm tra mạng hoặc mở bằng Chrome.'}}
 async function chupHinh(c,W,H,g3){await nap3D();if(!mayAnh)mayAnh=TuBaD(document.createElement('canvas'));mayAnh.co(W,H);if(g3)mayAnh.goc(...g3);else mayAnh.goc(-.42,.13);await mayAnh.dat(await moVan(c));mayAnh.ve();await document.fonts.load('700 20px "Be Vietnam Pro"').catch(()=>{});
