@@ -39,7 +39,7 @@ window.taoPDF = q => {
   // ky
   y+=6;cho(30);chu('Khách hàng',60,y,{b:1,a:'center'});chu('Người báo giá',150,y,{b:1,a:'center'});chu('(Ký, ghi rõ họ tên)',60,y+5,{s:9,a:'center',c:NHAT});chu('(Ký, ghi rõ họ tên)',150,y+5,{s:9,a:'center',c:NHAT});
   if(q.kh.nhanVien)chu(q.kh.nhanVien,150,y+27,{a:'center'});
-  (q.hinh||[]).forEach((h,i)=>{if(i%2===0){D.addPage();if(!i)chu('HÌNH MINH HỌA',L,15,{b:1,s:13,c:XANH})}const y0=i%2?152:20;D.addImage(h.url,'JPEG',L+15,y0,150,112.5,'h'+i,'FAST');chu(h.ten,105,y0+118,{s:9.5,a:'center',w:176})});
+  (q.hinh||[]).forEach((h,i)=>{if(i%2===0){D.addPage();if(!i)chu('HÌNH MINH HỌA',L,15,{b:1,s:13,c:XANH})}const y0=i%2?152:20;D.addImage(h.url,'JPEG',L+15,y0,150,150*(h.ti||.75),'h'+i,'FAST');if(h.ten)chu(h.ten,105,y0+118,{s:9.5,a:'center',w:176})});
   const n=D.getNumberOfPages();for(let i=1;i<=n;i++){D.setPage(i);chu(q.ct.ten+', '+q.ct.dienThoai,L,290,{s:8.5,c:NHAT});chu('Trang '+i+'/'+n,R,290,{s:8.5,a:'right',c:NHAT})}
   D.setProperties({title:'Báo giá '+q.so,author:q.ct.ten});
   return D.output('blob');

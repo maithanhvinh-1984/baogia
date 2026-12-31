@@ -28,7 +28,7 @@ window.taoAnh = async q => {
     if(q.choGia)y+=chu('Tổng cộng chưa gồm các mục ghi "Báo sau".',L,y,{s:27});
     const muc=(t,ds)=>{if(!ds||!ds.length)return;y+=26;y+=chu(t,L,y,{s:32,b:1,m:XANH})+4;ds.forEach(x=>{c.fillStyle=XANH;c.beginPath();c.arc(L+8,y+20,5,0,7);c.fill();y+=chu(x,L+30,y,{s:27})+8})};
     muc('Ghi chú',q.ghiChu);muc('Khuyến nghị',q.khuyenNghi);
-    if(hi.length){y+=26;y+=chu('Hình minh họa',L,y,{s:32,b:1,m:XANH})+8;hi.forEach(([i,t])=>{const h=(R-L)*i.height/i.width;c.drawImage(i,L,y,R-L,h);y+=h+10;y+=chu(t,L,y,{s:26,m:NHAT})+22})}
+    if(hi.length){y+=26;y+=chu('Hình minh họa',L,y,{s:32,b:1,m:XANH})+8;hi.forEach(([i,t])=>{const h=(R-L)*i.height/i.width;c.drawImage(i,L,y,R-L,h);y+=h+(t?10:22);if(t)y+=chu(t,L,y,{s:26,m:NHAT})+22})}
     return y+50};
   const h=ve();cv.height=Math.ceil(h);c=cv.getContext('2d');o(0,0,W,h,TRANG);ve();
   return new Promise((a,b)=>cv.toBlob(x=>x?a(x):b(new Error('anh')),'image/png'));
