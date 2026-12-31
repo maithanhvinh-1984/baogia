@@ -96,9 +96,11 @@ input,textarea{width:100%;min-height:52px;padding:10px 14px;border:2px solid var
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:0 14px}
 .tick{display:flex;gap:14px;align-items:center;min-height:60px;margin-top:16px;padding:12px 14px;border:2px solid var(--line);border-radius:14px;cursor:pointer}.tick:has(:checked){border-color:var(--go);background:var(--mint)}
 .tick input{flex:none;width:28px;height:28px;min-height:0;margin:0;accent-color:var(--go)}.tick small{display:block;color:var(--soft);font-size:14px}
+.db{width:100%;min-height:52px;margin-top:12px;padding:8px 14px;border:2px solid var(--line);border-radius:14px;background:var(--field);font-weight:600;cursor:pointer}.db[hidden]{display:none}
 #loi{color:var(--red);font-weight:600;min-height:24px;margin-top:10px}
 </style>
 <section><h2>Thông tin liên hệ</h2>
+<button type="button" id="danhba" class="db" hidden>Chọn khách từ danh bạ</button><div id="sokhac"></div>
 <div class="two"><div><label class="lab" for="ten">Họ tên khách</label><input id="ten" autocomplete="name"></div>
 <div><label class="lab" for="sdt">Số điện thoại</label><input id="sdt" type="tel" inputmode="tel" autocomplete="tel"></div>
 <div><label class="lab" for="diachi">Địa chỉ lắp đặt</label><input id="diachi" autocomplete="street-address"></div>
@@ -333,6 +335,16 @@ $('gui').onclick=async()=>{
   $('hop-p').textContent=ok?'Hoàng Giang đã nhận được và sẽ gọi lại. Anh chị tải PDF để lưu lại nhé.':'Tải PDF rồi gửi qua Zalo '+CAI_DAT.zalo.replace(/(\d{4})(\d{3})(\d{3})/,'$1 $2 $3')+(c?', hoặc dán bản chữ đã sao chép.':'.');
   $('hop').showModal();taoTep(k);
 };
+/* Danh bạ: chỉ Chrome trên Android có; máy khác không hiện nút */
+if(navigator.contacts&&navigator.contacts.select&&window.top===window){
+  const gonSo=x=>String(x).replace(/[^\d+]/g,'').replace(/^(\+|00)84/,'0'),dien=(i,v)=>{const e=$(i);e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}));e.dispatchEvent(new Event('change',{bubbles:true}))};
+  $('danhba').hidden=false;
+  $('danhba').onclick=async()=>{let c;try{c=(await navigator.contacts.select(['name','tel'],{multiple:false}))[0]}catch(e){return}
+    if(!c)return;const o=$('sokhac');o.textContent='';
+    const so=[...new Set((c.tel||[]).map(gonSo).filter(Boolean))];
+    if(c.name&&c.name[0])dien('ten',c.name[0]);if(so[0])dien('sdt',so[0]);
+    if(so.length>1)so.forEach(x=>{const b=document.createElement('button');b.type='button';b.className='db';b.textContent='Dùng số '+x;b.onclick=()=>{dien('sdt',x);o.textContent=''};o.append(b)})}
+}
 $('chep').onclick=async()=>{$('chep').textContent=await chep()?'Đã sao chép':'Giữ vào khung trên để sao chép';setTimeout(()=>$('chep').textContent='Sao chép dạng chữ',2500)};
 $('dong').onclick=()=>$('hop').close();
 const nap=d=>{if(d&&typeof d==='object'&&Array.isArray(d.tren)&&Array.isArray(d.duoi)){S={...moi(),...d};if(!Array.isArray(S.ao)||!S.ao.length)S.ao=[aoMoi()];if(!Array.isArray(S.gi)||!S.gi.length)S.gi=[giMoi()];if(!TAB.some(x=>x[0]===S.tab))S.tab='bep';if(!NHOM.loai.some(x=>x[0]===S.loai))S.loai='dac'}};
