@@ -65,7 +65,7 @@ section h2{margin-bottom:12px}
 <div id="tab" role="tablist" aria-label="Loại hàng cần báo giá"></div>
 <span class="lab" id="dvl">Số đo nhập theo</span><div class="pick" id="dv" style="grid-template-columns:repeat(3,minmax(0,1fr))"></div>
 <div id="p-bep">
-<section><h2>Loại tủ</h2><div class="pick" id="loai"></div><div id="dac"><span class="lab">Màu khung</span><div class="pick" id="khung"></div><span class="lab">Cánh acrylic</span><div class="pick" id="canh"></div><span class="lab">Tấm hậu</span><div class="pick" id="hau"></div></div><p class="note" id="spec"></p></section>
+<section><h2>Loại tủ</h2><div class="pick" id="loai"></div><div id="dac"><span class="lab">Màu khung</span><div class="pick" id="khung" style="grid-template-columns:repeat(3,minmax(0,1fr))"></div><span class="lab">Cánh acrylic</span><div class="pick" id="canh"></div><span class="lab">Tấm hậu</span><div class="pick" id="hau"></div></div><p class="note" id="spec"></p></section>
 <style>
 .do{display:grid;gap:10px}.do div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center}
 input,textarea{width:100%;min-height:52px;padding:10px 14px;border:2px solid var(--line);border-radius:12px;background:var(--field)}
@@ -196,7 +196,7 @@ const so=n=>String(Math.round(n*1000)/1000).replace('.',',');
 const NHOM={
   dv:[['mm','mm','2600'],['cm','cm','260'],['m','mét','2,6']],
   loai:[['dac','Nhựa đặc Casa Wood','Cánh acrylic, từ 6.000.000đ/m cả trên và dưới'],['eco','Nhựa Ecoplast','Cánh 15mm cắt vát, 3.600.000đ/m cả trên và dưới']],
-  khung:[['trang','Trắng',''],['ghi','Ghi sáng, ghi tối','']],
+  khung:[['trang','Trắng',''],['sang','Ghi sáng',''],['toi','Ghi tối','']],
   canh:[['don','Đơn sắc',''],['da','Đa sắc, nhũ kim tuyến','']],
   hau:[['0','Alu 3 ly',''],['1','Nhựa đặc 8 ly','']],
   be:[['du','Làm trọn tủ','Chưa xây bệ'],['canh','Đã xây bệ, chỉ lắp khung hộc và cánh','Bớt 600.000đ/m'],['thung','Đã xây bệ, làm thùng lắp thiết bị','Bớt 300.000đ/m']]
@@ -211,8 +211,8 @@ let S=moi();
 const doMet=t=>{t=String(t).trim().toLowerCase();const dv=(t.match(/(mm|cm|m)$/)||[])[1]||S.dv;t=t.replace(/[a-z\s]/g,'');if(/^\d{1,2}\.\d{3}$/.test(t)&&dv==='mm')t=t.replace('.','');const v=parseFloat(t.replace(',','.'));if(!(v>0))return 0;if(v<(dv==='cm'?10:20))return v;return dv==='m'?(v<1000?v/100:v/1000):dv==='cm'?v/100:v/1000};
 const cong=a=>a.reduce((s,t)=>s+doMet(t),0);
 function tinh(){
-  const eco=S.loai==='eco', goc=eco?CAI_DAT.eco:CAI_DAT.dac[S.khung][S.canh][+S.hau], nua=goc/2, tr=cong(S.tren), du=cong(S.duoi), be=eco&&S.be==='thung'?'du':S.be;
-  const loai=eco?'Ecoplast, hậu alu 3 ly':'Nhựa đặc, khung '+(S.khung==='trang'?'trắng':'ghi')+', cánh '+(S.canh==='don'?'đơn sắc':'đa sắc / nhũ')+', hậu '+(S.hau==='0'?'alu 3 ly':'nhựa 8 ly');
+  const eco=S.loai==='eco', goc=eco?CAI_DAT.eco:CAI_DAT.dac[S.khung==='trang'?'trang':'ghi'][S.canh][+S.hau], nua=goc/2, tr=cong(S.tren), du=cong(S.duoi), be=eco&&S.be==='thung'?'du':S.be;
+  const loai=eco?'Ecoplast, hậu alu 3 ly':'Nhựa đặc, khung '+({sang:'ghi sáng',toi:'ghi tối'}[S.khung]||'trắng')+', cánh '+(S.canh==='don'?'đơn sắc':'đa sắc / nhũ')+', hậu '+(S.hau==='0'?'alu 3 ly':'nhựa 8 ly');
   const d=[];let bep=0,ao=0,tk=0;
   if(tr)d.push(['Tủ trên',so(tr)+' m × '+tien(nua)+'/m',tr*nua,{dv:'m dài',sl:tr,g:nua,q:'Cao 800, sâu 350mm'}]);
   if(du){const g=nua-CAI_DAT.be[be];d.push(['Tủ dưới'+(be==='du'?'':be==='canh'?(eco?' (bệ xây sẵn, chỉ lắp cánh)':' (bệ xây sẵn, khung hộc và cánh)'):' (bệ xây sẵn, làm thùng)'),so(du)+' m × '+tien(g)+'/m',du*g,{dv:'m dài',sl:du,g,q:'Cao 800, sâu '+(eco?550:580)+'mm'}])}
@@ -247,7 +247,7 @@ function ve(k){
   if(S.tab==='gi'){$('pic').innerHTML=veGiuong();return}
   if(S.tab!=='bep'){const t=S.tab==='ao'?(S.ao.find(t=>doMet(t.r)&&doMet(t.c))||{}):S.tk,w=doMet(t.r),h=doMet(t.c),c=parseInt(t.canh);
     $('pic').innerHTML=w&&h?veTu(w,h,Math.min(20,c>0?c:Math.max(1,Math.round(w/.42))),so(w)+' × '+so(h)+' m'):`<g opacity=".45">${veTu(2.4,2.2,6,'')}</g><text x="360" y="240" text-anchor="middle" fill="#fff" font-size="22" font-weight="600">Nhập rộng và cao để xem hình tủ</text>`;return}
-  const W=720,mx=Math.max(k.tr,k.du,2.4),sc=600/mx,x0=60,khung=S.loai==='dac'&&S.khung==='ghi'?'#8d9692':'#f4f6f3',c1=S.loai==='eco'?'#b98a5a':S.canh==='da'?'#c0a3d8':'#cfe9d8',c2=S.loai==='eco'?'#a87a4b':S.canh==='da'?'#ab8bc7':'#b7dcc4';
+  const W=720,mx=Math.max(k.tr,k.du,2.4),sc=600/mx,x0=60,khung=S.loai==='dac'&&S.khung!=='trang'?(S.khung==='toi'?'#5d6562':'#b4bbb8'):'#f4f6f3',c1=S.loai==='eco'?'#b98a5a':S.canh==='da'?'#c0a3d8':'#cfe9d8',c2=S.loai==='eco'?'#a87a4b':S.canh==='da'?'#ab8bc7':'#b7dcc4';
   const hop=(m,y,h)=>{if(!m)return '';const w=m*sc,n=Math.max(1,Math.round(m/.45)),b=w/n;let s=`<rect x="${x0}" y="${y}" width="${w}" height="${h}" rx="3" fill="${khung}"/>`;for(let i=0;i<n;i++)s+=`<rect x="${x0+i*b+3}" y="${y+4}" width="${Math.max(2,b-6)}" height="${h-8}" rx="2" fill="${i%2?c2:c1}"/>`;return s};
   const thuoc=(m,y)=>m?`<path d="M${x0} ${y}h${m*sc}M${x0} ${y-6}v12M${x0+m*sc} ${y-6}v12" stroke="#fff" stroke-width="2" fill="none"/><rect x="${x0+m*sc/2-46}" y="${y-14}" width="92" height="28" fill="var(--deep)"/><text x="${x0+m*sc/2}" y="${y+7}" text-anchor="middle" fill="#fff" font-size="22" font-weight="800">${so(m)} m</text>`:'';
   const trong=!k.tr&&!k.du;
@@ -362,7 +362,7 @@ if(navigator.contacts&&navigator.contacts.select&&window.top===window){
 }
 $('chep').onclick=async()=>{$('chep').textContent=await chep()?'Đã sao chép':'Giữ vào khung trên để sao chép';setTimeout(()=>$('chep').textContent='Sao chép dạng chữ',2500)};
 $('dong').onclick=()=>$('hop').close();
-const nap=d=>{if(d&&typeof d==='object'&&Array.isArray(d.tren)&&Array.isArray(d.duoi)){S={...moi(),...d};if(!Array.isArray(S.ao)||!S.ao.length)S.ao=[aoMoi()];if(!Array.isArray(S.gi)||!S.gi.length)S.gi=[giMoi()];if(!TAB.some(x=>x[0]===S.tab))S.tab='bep';if(!NHOM.loai.some(x=>x[0]===S.loai))S.loai='dac'}};
+const nap=d=>{if(d&&typeof d==='object'&&Array.isArray(d.tren)&&Array.isArray(d.duoi)){S={...moi(),...d};if(!Array.isArray(S.ao)||!S.ao.length)S.ao=[aoMoi()];if(!Array.isArray(S.gi)||!S.gi.length)S.gi=[giMoi()];if(!TAB.some(x=>x[0]===S.tab))S.tab='bep';if(!NHOM.loai.some(x=>x[0]===S.loai))S.loai='dac';if(!NHOM.khung.some(x=>x[0]===S.khung))S.khung=S.khung==='ghi'?'sang':'trang'}};
 const start=d=>{try{nap(JSON.parse(localStorage.getItem(KHOA)))}catch(e){}nap(d&&d.S);tat()};
 window.claude?.hot?.snapshot?.(()=>({S}));
 if(window.claude?.hot?.ready)window.claude.hot.ready(start);else start(window.claude?.hot?.data);
