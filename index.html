@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Báo giá nội thất nhựa</title>
+<link rel="icon" href="thu-vien/logo.png"><meta property="og:title" content="Báo giá nội thất nhựa Hoàng Giang"><meta property="og:description" content="Chọn món, điền số đo, xem giá ngay"><meta property="og:image" content="https://maithanhvinh-1984.github.io/baogia/thu-vien/logo.png">
 <meta name="claude:search" content="Form báo giá tủ nhựa của Nội Thất Nhựa Hoàng Giang, gồm tủ bếp, tủ quần áo, giường và tủ theo thiết kế của khách. Người dùng nhập số đo, chọn vật liệu và phụ kiện, thấy tiền rồi gửi qua Zalo. Trang màu xanh lá, có hình tủ vẽ theo số đo và thanh tổng tiền ở đáy. Tên khác: máy tính giá tủ, cabinet and wardrobe quote calculator.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&display=swap">
@@ -24,10 +25,11 @@ p{margin:0}button,input,select,textarea{font:inherit;color:inherit}
 header{background:var(--deep);color:#fff;padding:22px 0 0}
 header h1{font-size:clamp(30px,7vw,42px);margin:4px 0 6px}
 header p{opacity:.92}
+.hieu{display:flex;gap:14px;align-items:center;margin-bottom:16px;font-size:15px;line-height:1.4}.hieu img{flex:none;border-radius:50%}.hieu b{font-size:18px}.so a{display:inline-block;color:#fff;font-weight:700;padding:4px 10px 4px 0}
 #pic{display:block;width:100%;height:auto;margin-top:14px}
 </style>
 <header><div class="in">
-<p><b>Nội Thất Nhựa Hoàng Giang</b></p>
+<div class="hieu"><img src="thu-vien/logo.png" alt="Logo Hoàng Giang" width="84" height="84"><div><b>Nội Thất Nhựa Hoàng Giang</b><p>500 - 502 Vũ Hữu Lợi, phường Nam Định, tỉnh Ninh Bình</p><p class="so"><a href="tel:0888125999">0888 125 999</a> <a href="tel:0569379999">0569 37 9999</a> <a href="tel:0857300555">085 7300 555</a></p></div></div>
 <h1>Báo giá nội thất nhựa</h1>
 <p>Chọn món cần làm, điền số đo, xem giá rồi bấm Gửi. Làm nhiều món thì điền lần lượt từng mục.</p>
 <svg id="pic" viewBox="0 0 720 250" role="img" aria-label="Hình tủ vẽ theo số đo đã nhập"></svg>
@@ -127,20 +129,21 @@ input,textarea{width:100%;min-height:52px;padding:10px 14px;border:2px solid var
 #gui{background:#fff;color:#0b5a2b}#gui:focus-visible{outline-color:#fff}
 dialog{width:min(560px,calc(100vw - 24px));border:0;border-radius:20px;padding:22px;background:var(--bg);color:var(--ink)}
 dialog::backdrop{background:#0009}
+#khunganh{max-height:42vh;overflow:auto;margin-top:12px;border:2px solid var(--line);border-radius:12px;background:#fff}#khunganh[hidden],#noidung[hidden]{display:none}#xemanh{display:block;width:100%;height:auto}
 dialog textarea{margin:12px 0 0;font-size:14px;height:150px}#tt{min-height:24px;margin-top:8px;font-weight:600}
 .big{display:flex;align-items:center;justify-content:center;width:100%;background:var(--go);color:var(--go-ink);text-decoration:none;margin-top:10px}
 .big.alt{background:var(--mint);color:var(--ink)}
 </style>
 <div id="day"><div class="in"><div><small id="met">Tạm tính</small><div id="tong" aria-live="polite">0đ</div></div><button id="gui" type="button">Gửi báo giá</button></div></div>
-<dialog id="hop" aria-labelledby="hop-t"><h2 id="hop-t"></h2><p id="hop-p" style="margin-top:8px"></p><textarea id="noidung" readonly aria-label="Nội dung báo giá"></textarea><p id="tt" role="status"></p>
-<button class="big" id="guipdf" type="button" hidden>Gửi file PDF</button><button class="big" id="taipdf" type="button">Tải báo giá PDF</button>
+<dialog id="hop" aria-labelledby="hop-t"><h2 id="hop-t"></h2><p id="hop-p" style="margin-top:8px"></p><div id="khunganh" hidden><img id="xemanh" alt="Ảnh báo giá"></div><textarea id="noidung" readonly aria-label="Nội dung báo giá" hidden></textarea><p id="tt" role="status"></p>
+<button class="big" id="luuanh" type="button">Lưu ảnh về máy</button><button class="big alt" id="taipdf" type="button">Tải file PDF</button>
 <a class="big alt" id="mozalo" target="_blank" rel="noopener">Mở Zalo Hoàng Giang</a><button class="big alt" id="chep" type="button">Sao chép dạng chữ</button><button class="big alt" id="dong" type="button">Đóng</button></dialog>
 <script>
 {
 /* ====== GIÁ 2026: SỬA Ở ĐÂY ====== */
 const CAI_DAT = {
   zalo: '0888125999',
-  congTy: {ten:'NỘI THẤT NHỰA HOÀNG GIANG', phapNhan:'Công ty TNHH Sinh Hoàng Giang', dienThoai:'0888 125 999', diaChi:''},   // in trên đầu file PDF
+  congTy: {ten:'NỘI THẤT NHỰA HOÀNG GIANG', phapNhan:'Công ty TNHH Sinh Hoàng Giang', dienThoai:'0888 125 999 (Zalo) - 0569 37 9999 - 085 7300 555', diaChi:'500 - 502 Vũ Hữu Lợi, phường Nam Định, tỉnh Ninh Bình'},   // in trên đầu file PDF
   ghiChuPDF: ['Giá tạm tính theo số đo khách cung cấp, chỉ gồm các mục ghi trong bảng. Xưởng đo lại tại nhà rồi mới chốt giá.'],   // thêm điều khoản thanh toán, giao hàng, bảo hành vào đây
   coc: 50,   // % đặt cọc
   // Chỉ in khi báo giá có cánh acrylic
@@ -290,7 +293,7 @@ function chu(k){
   const n=new Date(),p=x=>String(x).padStart(2,'0');
   return ['BÁO GIÁ - NỘI THẤT NHỰA HOÀNG GIANG',`Ngày ${p(n.getDate())}/${p(n.getMonth()+1)}/${n.getFullYear()} ${p(n.getHours())}:${p(n.getMinutes())}`,'','Khách: '+S.ten.trim(),'SĐT: '+S.sdt.trim(),S.diachi.trim()&&'Địa chỉ: '+S.diachi.trim(),S.nv.trim()&&'Nhân viên: '+S.nv.trim(),'',...k.nhom.flatMap(([t,ds])=>['* '+t,...ds.map(([a,b,c])=>`- ${a}: ${b}${c===null?' (chờ báo giá)':' = '+tien(c)}`),'']),'TỔNG TẠM TÍNH: '+(k.tong||!k.cho?tien(k.tong)+(k.cho?' (chưa gồm mục chờ báo giá)':''):'chờ xưởng báo giá'),cauCoc(k),S.ghichu.trim()&&'Ghi chú: '+S.ghichu.trim()].filter(x=>x!==false&&x!==0&&(x||x==='')).join('\n').replace(/\n{3,}/g,'\n\n');
 }
-const chep=async()=>{try{await navigator.clipboard.writeText($('noidung').value);return true}catch(e){$('noidung').focus();$('noidung').select();try{return document.execCommand('copy')}catch(_){return false}}};
+const chep=async()=>{try{await navigator.clipboard.writeText($('noidung').value);return true}catch(e){$('noidung').hidden=false;$('noidung').focus();$('noidung').select();try{return document.execCommand('copy')}catch(_){return false}}};
 const maSo=()=>{const n=new Date(),p=x=>String(x).padStart(2,'0');return {so:'BG-'+n.getFullYear()+p(n.getMonth()+1)+p(n.getDate())+'-'+p(n.getHours())+p(n.getMinutes()),ngay:p(n.getDate())+'/'+p(n.getMonth()+1)+'/'+n.getFullYear()}};
 const giuongGC=()=>{const c=S.gi.filter(t=>t.c!==''),a=[c.some(t=>+t.k<3)&&'giường cao 350mm (không tính loại bệt)',c.some(t=>+t.l>1&&+t.k!==2&&+t.k<3)&&'đầu giường Ecoplast cao 960mm',c.some(t=>!t.ph)&&'phản MDF 17mm lõi xanh chống ẩm'].filter(Boolean).join(', ');return a?a[0].toUpperCase()+a.slice(1)+'.':''};
 const cauCoc=k=>{if(!S.coc)return 'Thanh toán đủ tiền hàng trước khi nhận hàng.';
@@ -302,23 +305,28 @@ function duLieu(k){
     nhom:k.nhom.map(([t,ds])=>[t,ds.map(([ten,,c,m])=>({ten:m.t||ten,quyCach:m.q,dv:m.dv,sl:m.sl===''?'':so(m.sl),gia:m.g,tien:c}))]),tong:k.tong,choGia:k.cho,bangChu:docTien(k.tong),
     ghiChu:[k.tr||k.du?ho:'',giuongGC(),...CAI_DAT.ghiChuPDF,cauCoc(k),...(acr?A.ghiChu:[]),S.ghichu.trim()&&'Yêu cầu của khách: '+S.ghichu.trim()].filter(Boolean)};
 }
-const napTV=(()=>{let p;const js=u=>new Promise((a,b)=>{const e=document.createElement('script');e.src=u;e.onload=a;e.onerror=b;document.body.append(e)});return()=>p||(p=(async()=>{await js('thu-vien/jspdf.js');await js('thu-vien/autotable.js');await js('thu-vien/phong-chu.js');await js('thu-vien/pdf.js')})().catch(e=>{p=null;throw e}))})();
-let tep=null,luu=null,ma=maSo();
-const trongClaude=!!window.claude?.use;
+const napTV=(()=>{let p;const js=u=>new Promise((a,b)=>{const e=document.createElement('script');e.src=u+'?v=5';e.onload=a;e.onerror=b;document.body.append(e)});return()=>p||(p=(async()=>{await js('thu-vien/jspdf.js');await js('thu-vien/autotable.js');await js('thu-vien/phong-chu.js');await js('thu-vien/logo.js');await js('thu-vien/pdf.js');await js('thu-vien/anh.js')})().catch(e=>{p=null;throw e}))})();
+let tep=null,anh=null,luu=null,ma=maSo();
+const trongClaude=!!window.claude?.use,laIOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),trongApp=/zalo|; wv\)|fban|fbav/i.test(navigator.userAgent);
 if(trongClaude)window.claude.use('downloads').then(x=>luu=x);
-$('taipdf').onclick=async()=>{
-  if(!tep)return $('tt').textContent='File PDF chưa tạo xong, bấm lại sau vài giây.';
-  if(trongClaude){if(!luu)return $('tt').textContent='Trang xem thử này chưa tải được file. Dùng link chính thức để tải PDF.';
-    try{await luu.save({filename:tep.name,data:tep});$('tt').textContent='Đã tải PDF.'}catch(e){$('tt').textContent='Chưa tải được PDF. Bấm lại để thử.'}return}
-  const a=document.createElement('a');a.href=URL.createObjectURL(tep);a.download=tep.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000);$('tt').textContent='Đã tải PDF. Mở Zalo rồi gửi kèm file này.';
-};
-$('guipdf').onclick=async()=>{try{await navigator.share({files:[tep],title:'Báo giá Hoàng Giang'})}catch(e){if(e.name!=='AbortError')$('tt').textContent='Máy này chưa gửi thẳng được. Bấm Tải báo giá PDF.'}};
+async function luuTep(f,loai){
+  const giu=loai==='ảnh'?'Nhấn giữ vào ảnh ở trên rồi chọn Lưu hình ảnh.':'Mở form bằng Chrome hoặc Safari để tải PDF.';
+  if(!f)return $('tt').textContent='File '+loai+' chưa tạo xong, bấm lại sau vài giây.';
+  if(trongClaude){if(!luu)return $('tt').textContent='Trang xem thử này chưa lưu được file. Dùng link chính thức.';
+    try{await luu.save({filename:f.name,data:f});$('tt').textContent='Đã lưu '+loai+' về máy.'}catch(e){$('tt').textContent='Chưa lưu được. Bấm lại để thử.'}return}
+  if(laIOS){try{if(navigator.canShare?.({files:[f]})){await navigator.share({files:[f]});return $('tt').textContent=loai==='ảnh'?'Chọn "Lưu hình ảnh" để ảnh vào thư viện ảnh.':''}}catch(e){if(e.name==='AbortError')return}}
+  const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000);
+  $('tt').textContent=trongApp?'Nếu chưa thấy file: '+giu.charAt(0).toLowerCase()+giu.slice(1):'Đã lưu '+loai+' về máy, trong mục Tải xuống'+(loai==='ảnh'?' của thư viện ảnh.':'.');
+}
+$('luuanh').onclick=()=>luuTep(anh,'ảnh');$('taipdf').onclick=()=>luuTep(tep,'PDF');
+let lanTao=0;
 async function taoTep(k){
-  tep=null;$('guipdf').hidden=true;$('tt').textContent='Đang tạo file PDF...';
-  try{await napTV();const q=duLieu(k),ten=S.ten.trim().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/Đ/g,'D').replace(/[^A-Za-z0-9]+/g,'-').replace(/^-|-$/g,'');
-    tep=new File([taoPDF(q)],q.so+(ten?'-'+ten:'')+'.pdf',{type:'application/pdf'});$('tt').textContent='File PDF đã sẵn sàng.';
-    try{$('guipdf').hidden=trongClaude||!navigator.canShare?.({files:[tep]})}catch(e){}$('taipdf').classList.toggle('alt',!$('guipdf').hidden);
-  }catch(e){$('tt').textContent='Chưa tạo được PDF. Đóng lại rồi bấm Gửi báo giá lần nữa.'}
+  const lan=++lanTao;tep=anh=null;$('khunganh').hidden=true;$('tt').textContent='Đang tạo ảnh báo giá...';
+  try{await napTV();const q=duLieu(k),ten=S.ten.trim().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/Đ/g,'D').replace(/[^A-Za-z0-9]+/g,'-').replace(/^-|-$/g,''),goc=q.so+(ten?'-'+ten:'');
+    const b=await taoAnh(q);if(lan!==lanTao)return;
+    anh=new File([b],goc+'.png',{type:'image/png'});const x=$('xemanh');if(x.src)URL.revokeObjectURL(x.src);x.src=URL.createObjectURL(anh);$('khunganh').hidden=false;$('khunganh').scrollTop=0;$('tt').textContent='Ảnh báo giá đã sẵn sàng.';
+    tep=new File([taoPDF(q)],goc+'.pdf',{type:'application/pdf'});
+  }catch(e){if(lan===lanTao)$('tt').textContent=anh?'Ảnh đã sẵn sàng, file PDF chưa tạo được.':'Chưa tạo được ảnh. Đóng lại rồi bấm Gửi báo giá lần nữa.'}
 }
 setTimeout(()=>napTV().catch(()=>{}),1500);
 /* Mở trong Zalo hoặc app khác trên Android: tự chuyển sang Chrome. Gọi qua khung ẩn, app không cho thì form vẫn dùng bình thường và còn nút bấm */
@@ -333,13 +341,13 @@ $('gui').onclick=async()=>{
   if(!k.d.length)return loi('Chưa có số đo hoặc phụ kiện để báo giá.','t-'+S.tab);
   if(!S.ten.trim())return loi('Điền họ tên khách trước khi gửi.','ten');
   if(!/^(\+?84|0)\d{9}$/.test(S.sdt.replace(/[\s.\-]/g,'')))return loi('Số điện thoại chưa đúng, cần đủ 10 số.','sdt');
-  ma=maSo();$('noidung').value=chu(k);let ok=false;
+  ma=maSo();$('noidung').hidden=true;$('noidung').value=chu(k);let ok=false;
   if(CAI_DAT.mayChu){const b=$('gui');b.disabled=true;b.textContent='Đang gửi...';
     try{const r=await fetch(CAI_DAT.mayChu,{method:'POST',body:JSON.stringify({viec:'baoGia',so:ma.so,ten:S.ten,sdt:S.sdt,diaChi:S.diachi,nhanVien:S.nv,ghiChu:S.ghichu,muc:k.nhom.map(x=>x[0]).join('; '),metTren:k.tr,metDuoi:k.du,m2TuAo:k.ao,chiTiet:k.nhom,choGia:k.cho,tong:k.tong,datCoc:S.coc,noiDung:$('noidung').value})});ok=(await r.json()).ok===true}catch(e){}
     b.disabled=false;b.textContent='Gửi báo giá'}
   const c=ok||await chep();
   $('hop-t').textContent=ok?'Đã gửi báo giá':'Báo giá đã xong';
-  $('hop-p').textContent=ok?'Hoàng Giang đã nhận được và sẽ gọi lại. Anh chị tải PDF để lưu lại nhé.':'Tải PDF rồi gửi qua Zalo '+CAI_DAT.zalo.replace(/(\d{4})(\d{3})(\d{3})/,'$1 $2 $3')+(c?', hoặc dán bản chữ đã sao chép.':'.');
+  $('hop-p').textContent=ok?'Hoàng Giang đã nhận được và sẽ gọi lại. Anh chị bấm Lưu ảnh về máy để giữ lại nhé.':'Lưu ảnh rồi gửi qua Zalo '+CAI_DAT.zalo.replace(/(\d{4})(\d{3})(\d{3})/,'$1 $2 $3')+(c?', hoặc dán bản chữ đã sao chép.':'.');
   $('hop').showModal();taoTep(k);
 };
 /* Danh bạ: chỉ Chrome trên Android có; máy khác không hiện nút */
