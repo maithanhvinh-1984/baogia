@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Báo giá nội thất nhựa</title>
+<meta name="claude:search" content="Form báo giá tủ nhựa của Nội Thất Nhựa Hoàng Giang, gồm tủ bếp, tủ quần áo, giường và tủ theo thiết kế của khách. Người dùng nhập số đo, chọn vật liệu và phụ kiện, thấy tiền rồi gửi qua Zalo. Trang màu xanh lá, có hình tủ vẽ theo số đo và thanh tổng tiền ở đáy. Tên khác: máy tính giá tủ, cabinet and wardrobe quote calculator.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1511);--ink:light-dark(#17211c,#e9f2ec);--soft:light-dark(#5a6a61,#a3b5aa);--line:light-dark(#c9d2cd,#33443a);--mint:light-dark(#dcf3e4,#163324);--go:light-dark(#11803c,#3fbf6f);--go-ink:light-dark(#fff,#06150c);--deep:light-dark(#0b5a2b,#0a3d1f);--red:light-dark(#b9381c,#ff8c6e);--field:light-dark(#fff,#13201a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'Be Vietnam Pro',system-ui,sans-serif;overflow-x:clip;padding-bottom:104px}
+h1,h2{margin:0;font-weight:800;line-height:1.12;text-wrap:balance}h2{font-size:22px}
+p{margin:0}button,input,select,textarea{font:inherit;color:inherit}
+.in{max-width:760px;margin:auto;padding-inline:16px}
+:focus-visible{outline:3px solid var(--go);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--deep);color:#fff;padding:22px 0 0}
+header h1{font-size:clamp(30px,7vw,42px);margin:4px 0 6px}
+header p{opacity:.92}
+#pic{display:block;width:100%;height:auto;margin-top:14px}
+</style>
+<header><div class="in">
+<p><b>Nội Thất Nhựa Hoàng Giang</b></p>
+<h1>Báo giá nội thất nhựa</h1>
+<p>Chọn món cần làm, điền số đo, xem giá rồi bấm Gửi. Làm nhiều món thì điền lần lượt từng mục.</p>
+<svg id="pic" viewBox="0 0 720 250" role="img" aria-label="Hình tủ vẽ theo số đo đã nhập"></svg>
+</div></header>
+<style>
+section{padding:26px 0 4px}
+section h2{margin-bottom:12px}
+.lab{display:block;font-weight:600;margin:16px 0 8px}
+.pick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.pick.one{grid-template-columns:minmax(0,1fr)}
+.pick button{min-height:56px;padding:10px 12px;border:2px solid var(--line);border-radius:14px;background:var(--field);text-align:left;cursor:pointer;line-height:1.3}
+.pick b{display:block}.pick small{font-size:14px;color:var(--soft)}
+.pick button[aria-pressed=true]{border-color:var(--go);background:var(--mint)}
+.pick button[aria-pressed=true] b::after{content:" ✓";color:var(--go)}
+.note{color:var(--soft);font-size:14px;margin-top:8px}
+</style>
+<style>
+#tab{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:18px}
+#tab button{min-height:56px;padding:6px 4px;border:2px solid var(--line);border-radius:14px;background:var(--field);font-weight:600;line-height:1.2;cursor:pointer}
+#tab button[aria-selected=true]{background:var(--go);border-color:var(--go);color:var(--go-ink)}
+#tab small{display:block;font-weight:400;font-size:13px;margin-top:2px}
+#tab small[hidden]{display:none}
+.tu{border:2px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
+.tu header{all:unset;display:flex;justify-content:space-between;align-items:center;font-weight:800}
+.tu header button{min-height:44px;border:0;background:none;color:var(--red);font-weight:600;cursor:pointer}
+.tu select{width:100%;min-height:52px;padding:8px 12px;border:2px solid var(--line);border-radius:12px;background:var(--field)}.tu .tick{margin-top:14px;min-height:56px}.tu .tick:not(:has(:checked)){background:none}
+.ba{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.ba .lab{margin:8px 0 6px;font-size:15px}
+.tu p{margin-top:10px;font-weight:600}
+.vl{display:grid;grid-template-columns:minmax(0,1fr) 120px 44px;gap:10px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.vl small{display:block;color:var(--soft);font-size:14px}.vl input{text-align:right;font-weight:600}
+</style>
+<main class="in">
+<div id="tab" role="tablist" aria-label="Loại hàng cần báo giá"></div>
+<span class="lab" id="dvl">Số đo nhập theo</span><div class="pick" id="dv" style="grid-template-columns:repeat(3,minmax(0,1fr))"></div>
+<div id="p-bep">
+<section><h2>Loại tủ</h2><div class="pick" id="loai"></div><div id="dac"><span class="lab">Màu khung</span><div class="pick" id="khung"></div><span class="lab">Cánh acrylic</span><div class="pick" id="canh"></div><span class="lab">Tấm hậu</span><div class="pick" id="hau"></div></div><p class="note" id="spec"></p></section>
+<style>
+.do{display:grid;gap:10px}.do div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center}
+input,textarea{width:100%;min-height:52px;padding:10px 14px;border:2px solid var(--line);border-radius:12px;background:var(--field)}
+.do input{font-size:20px;font-weight:600}.do output{min-width:88px;text-align:right;color:var(--soft);font-variant-numeric:tabular-nums}
+.add{margin-top:8px;min-height:44px;padding:6px 14px;border:0;border-radius:10px;background:none;color:var(--go);font-weight:600;cursor:pointer;padding-left:0}
+</style>
+<section><h2>Số đo chiều dài</h2>
+<p class="note" style="margin:0">Nhập chiều dài từng cạnh. Tủ chữ L, chữ U thì bấm thêm cạnh; phần góc chỉ tính một lần.</p>
+<span class="lab">Tủ trên</span><div class="do" id="tren"></div><button class="add" type="button" data-add="tren">+ Thêm cạnh tủ trên</button>
+<span class="lab">Tủ dưới</span><div class="do" id="duoi"></div><button class="add" type="button" data-add="duoi">+ Thêm cạnh tủ dưới</button>
+<span class="lab">Tủ dưới làm thế nào?</span><div class="pick one" id="be"></div>
+</section>
+<style>
+.pk{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 12px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
+.pk:first-child{border-top:0}
+.pk select{min-height:44px;padding:6px 10px;border:2px solid var(--line);border-radius:10px;background:var(--field);width:100%;max-width:280px}
+.qty{display:flex;align-items:center;gap:4px}
+.qty button{width:44px;height:44px;border:2px solid var(--line);border-radius:12px;background:var(--field);font-size:22px;font-weight:600;cursor:pointer;line-height:1}
+.qty output{width:32px;text-align:center;font-weight:800;font-size:18px}
+</style>
+<section><h2>Phụ kiện</h2><div id="phukien"></div></section>
+</div>
+<div id="p-ao"><section><h2>Tủ quần áo</h2><p class="note" style="margin:0 0 12px">Tính theo m² mặt tủ: rộng × cao.</p><div id="dsao"></div><button class="add" type="button" id="themao">+ Thêm tủ quần áo</button></section></div>
+<div id="p-gi"><section><h2>Giường</h2><p class="note" style="margin:0 0 12px">Giường cao 350mm (không tính loại bệt), phản MDF 17mm lõi xanh chống ẩm. Đầu giường Ecoplast cao 960mm.</p><div id="dsgi"></div><button class="add" type="button" id="themgi">+ Thêm giường</button></section></div>
+<div id="p-tk"><section><h2>Tủ theo thiết kế của anh chị</h2>
+<label class="lab" for="mota" style="margin-top:0">Anh chị cần làm gì?</label><textarea id="mota" rows="3" placeholder="Ví dụ: kệ tivi treo, tủ rượu, vách ốp, bàn học..."></textarea>
+<div class="ba" id="tkdo"></div><p id="tkm" class="note"></p>
+<span class="lab">Vật liệu sử dụng</span><p class="note" style="margin:0 0 6px">Biết số lượng thì điền. Chưa biết thì để trống, xưởng tính theo bản vẽ.</p><div id="vatlieu"></div>
+<p class="note">Có ảnh mẫu hoặc bản vẽ thì gửi kèm trong Zalo.</p></section></div>
+<style>
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:0 14px}
+.tick{display:flex;gap:14px;align-items:center;min-height:60px;margin-top:16px;padding:12px 14px;border:2px solid var(--line);border-radius:14px;cursor:pointer}.tick:has(:checked){border-color:var(--go);background:var(--mint)}
+.tick input{flex:none;width:28px;height:28px;min-height:0;margin:0;accent-color:var(--go)}.tick small{display:block;color:var(--soft);font-size:14px}
+#loi{color:var(--red);font-weight:600;min-height:24px;margin-top:10px}
+</style>
+<section><h2>Thông tin liên hệ</h2>
+<div class="two"><div><label class="lab" for="ten">Họ tên khách</label><input id="ten" autocomplete="name"></div>
+<div><label class="lab" for="sdt">Số điện thoại</label><input id="sdt" type="tel" inputmode="tel" autocomplete="tel"></div>
+<div><label class="lab" for="diachi">Địa chỉ lắp đặt</label><input id="diachi" autocomplete="street-address"></div>
+<div><label class="lab" for="nv">Nhân viên báo giá (nếu có)</label><input id="nv" autocomplete="off"></div></div>
+<label class="tick" for="coc"><input id="coc" type="checkbox"><span><b>Khách đặt cọc trước 50%</b><small id="cocm"></small></span></label>
+<label class="lab" for="ghichu">Ghi chú</label><textarea id="ghichu" rows="3" placeholder="Màu cánh, tủ chữ L, kích thước khác chuẩn..."></textarea>
+</section>
+<style>
+#bang{width:100%;border-collapse:collapse}#bang td{padding:12px 0;border-top:1px solid var(--line);vertical-align:top}
+#bang td+td{text-align:right;white-space:nowrap;font-weight:600;padding-left:14px;font-variant-numeric:tabular-nums}
+#bang small{display:block;color:var(--soft);font-size:14px}
+#bang tr.t td{border-top:3px solid var(--go);font-weight:800;font-size:20px}
+</style>
+<section><h2>Bảng tính tiền</h2><table id="bang"></table>
+<p class="note">Giá tạm tính theo số đo đã nhập và chỉ gồm các mục ghi trong bảng. Xưởng đo lại tại nhà rồi mới chốt giá.</p>
+<p id="loi" role="alert"></p></section>
+</main>
+<style>
+#day{position:fixed;inset:auto 0 0;background:var(--deep);color:#fff;padding:12px 0 calc(12px + env(safe-area-inset-bottom,0px));z-index:2}
+#day .in{display:flex;align-items:center;justify-content:space-between;gap:14px}
+#day small{display:block;font-size:14px;opacity:.9}#tong{font-size:clamp(21px,6vw,28px);font-weight:800;line-height:1.15;font-variant-numeric:tabular-nums}
+#gui,.big{min-height:56px;padding:0 24px;border:0;border-radius:14px;font-weight:800;font-size:18px;cursor:pointer;white-space:nowrap}
+#gui{background:#fff;color:#0b5a2b}#gui:focus-visible{outline-color:#fff}
+dialog{width:min(560px,calc(100vw - 24px));border:0;border-radius:20px;padding:22px;background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:#0009}
+dialog textarea{margin:12px 0 0;font-size:14px;height:150px}#tt{min-height:24px;margin-top:8px;font-weight:600}
+.big{display:flex;align-items:center;justify-content:center;width:100%;background:var(--go);color:var(--go-ink);text-decoration:none;margin-top:10px}
+.big.alt{background:var(--mint);color:var(--ink)}
+</style>
+<div id="day"><div class="in"><div><small id="met">Tạm tính</small><div id="tong" aria-live="polite">0đ</div></div><button id="gui" type="button">Gửi báo giá</button></div></div>
+<dialog id="hop" aria-labelledby="hop-t"><h2 id="hop-t"></h2><p id="hop-p" style="margin-top:8px"></p><textarea id="noidung" readonly aria-label="Nội dung báo giá"></textarea><p id="tt" role="status"></p>
+<button class="big" id="guipdf" type="button" hidden>Gửi file PDF</button><button class="big" id="taipdf" type="button">Tải báo giá PDF</button>
+<a class="big alt" id="mozalo" target="_blank" rel="noopener">Mở Zalo Hoàng Giang</a><button class="big alt" id="chep" type="button">Sao chép dạng chữ</button><button class="big alt" id="dong" type="button">Đóng</button></dialog>
+<script>
+{
+/* ====== GIÁ 2026: SỬA Ở ĐÂY ====== */
+const CAI_DAT = {
+  zalo: '0888125999',
+  congTy: {ten:'NỘI THẤT NHỰA HOÀNG GIANG', phapNhan:'Công ty TNHH Sinh Hoàng Giang', dienThoai:'0888 125 999', diaChi:''},   // in trên đầu file PDF
+  ghiChuPDF: ['Giá tạm tính theo số đo khách cung cấp, chỉ gồm các mục ghi trong bảng. Xưởng đo lại tại nhà rồi mới chốt giá.'],   // thêm điều khoản thanh toán, giao hàng, bảo hành vào đây
+  coc: 50,   // % đặt cọc
+  // Chỉ in khi báo giá có cánh acrylic
+  acrylic: {
+    ghiChu: ['Dung sai trên dưới 1mm (đối với hàng gia công).',
+      'Bảo hành 18 tháng kể từ ngày xuất hàng đối với các lỗi sản phẩm do nhà sản xuất.'],
+    khuyenNghi: ['Không sử dụng chất tẩy, hóa chất để vệ sinh bề mặt acrylic vì ảnh hưởng đến chất lượng màu và độ bóng của sản phẩm.'],
+    // Chỉ in khi cánh là màu đa sắc hoặc nhũ
+    nhu: ['Đối với các mã màu nhũ, khi lắp đặt cần lắp cùng chiều mũi tên trên bề mặt nilon để tránh tương phản ánh sáng khác nhau dẫn đến lệch màu.']
+  },
+  mayChu: '',            // link Google Apps Script nhận báo giá; để trống thì gửi qua Zalo
+  dac: {trang:{don:[6000000,6200000],da:[6200000,6400000]}, ghi:{don:[6200000,6400000],da:[6400000,6600000]}},   // [hậu alu, hậu nhựa 8 ly]
+  eco: 3600000,
+  be: {du:0, canh:600000, thung:300000},     // trừ trên mỗi mét tủ dưới
+  // Đơn giá tủ quần áo mỗi m² mặt tủ. null = chưa có giá, form ghi "Xưởng báo giá"
+  tuAo: [['dac','Nhựa đặc Casa Wood',null],['eco','Nhựa Ecoplast',null]],
+  // Tủ thiết kế: [mã, tên vật liệu, đơn vị, đơn giá bán đã gồm công]. null = chưa có giá
+  vatLieu: [
+    ['khungdac','Khung nhựa đặc Casa Wood','m²',null],['khungeco','Khung nhựa Ecoplast','m²',null],
+    ['canhacr','Cánh acrylic','m²',null],['canhkinh','Cánh kính','m²',null],['hau','Hậu alu 3 ly','m²',null],
+    ['lam','Lam sóng ốp tường','m²',null],['da','Tấm ốp vân đá','m²',null],['led','Đèn LED','mét',null],['nk','Ngăn kéo','ngăn',null]
+  ],
+  // GIƯỜNG 2026. Mỗi cỡ: [đầu phẳng, đầu hộp dán da / hoàng gia, không đầu, bệt không đầu, bệt có đầu]. null = chưa có giá
+  giuong: {
+    co: ['1200 × 1900','1500 × 1900','1600 × 2000','1800 × 2000','2000 × 2200'],
+    kieu: ['Đầu phẳng','Đầu hộp dán da, đầu hoàng gia','Không đầu','Bệt không đầu','Bệt có đầu'],
+    phan: [300000,500000,500000,500000,1400000],     // cộng thêm khi đổi sang phản nhựa đặc than tre trắng
+    loai: [
+      {ten:'Nhựa ECO+, thành 3,6cm', nganKeo:300000, gia:[[5200000,5600000,4420000,2946667,3466667],[6500000,7000000,5525000,3683333,4333333],[7300000,7900000,6205000,4136667,4866667],[8200000,8800000,6970000,4646667,5466667],[10000000,10800000,8500000,5666667,6666667]]},
+      {ten:'Nhựa ECO+, thành 1,8cm', nganKeo:300000, gia:[[4300000,4700000,3655000,2436667,2866667],[5700000,6200000,4845000,3230000,3800000],[6000000,6600000,5100000,3400000,4000000],[6800000,7400000,5780000,3853333,4533333],[8300000,9100000,7055000,4703333,5533333]]},
+      {ten:'Nhựa Ecoplast, thành 4cm', nganKeo:250000, gia:[[4300000,4700000,3655000,2436667,2866667],[5400000,5900000,4590000,3060000,3600000],[6000000,6600000,5100000,3400000,4000000],[6800000,7400000,5780000,3853333,4533333],[8300000,9100000,7055000,4703333,5533333]]},
+      {ten:'Nhựa Ecoplast, thành 2cm', nganKeo:250000, gia:[[3800000,4200000,3230000,2153333,2533333],[4800000,5300000,4080000,2720000,3200000],[5400000,6000000,4590000,3060000,3600000],[6100000,6700000,5185000,3456667,4066667],[7400000,8200000,6290000,4193333,4933333]]}
+    ]
+  },
+  phuKien: [
+    ['batnang','Giá bát nâng hạ inox 765mm',{CADLED:2900000,Boss:4300000}],
+    ['batco','Giá bát cố định 2 tầng inox 304, 765mm',{CADLED:1050000,Boss:1200000}],
+    ['dao','Giá dao thớt inox 304, 300mm',{CADLED:1250000,Boss:1800000}],
+    ['giavi','Giá gia vị inox 304, 300mm',{CADLED:1250000,Boss:1800000}],
+    ['gao','Thùng gạo mặt kính 300mm',{CADLED:1050000,Boss:1200000}],
+    ['noi','Giá xoong nồi inox 765mm',{CADLED:1250000,Boss:1700000}],
+    ['tay','Tay nâng cánh Blum',{Blum:2800000}]
+  ]
+};
+/* ================================= */
+const $=i=>document.getElementById(i), KHOA='bao-gia-tu-bep-1',CHO='Xưởng báo giá';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const tien=n=>Math.round(n).toString().replace(/\B(?=(\d{3})+$)/g,'.')+'đ';
+const so=n=>String(Math.round(n*1000)/1000).replace('.',',');
+const NHOM={
+  dv:[['mm','mm','2600'],['cm','cm','260'],['m','mét','2,6']],
+  loai:[['dac','Nhựa đặc Casa Wood','Cánh acrylic, từ 6.000.000đ/m cả trên và dưới'],['eco','Nhựa Ecoplast','Cánh 15mm cắt vát, 3.600.000đ/m cả trên và dưới']],
+  khung:[['trang','Trắng',''],['ghi','Ghi sáng, ghi tối','']],
+  canh:[['don','Đơn sắc',''],['da','Đa sắc, nhũ kim tuyến','']],
+  hau:[['0','Alu 3 ly',''],['1','Nhựa đặc 8 ly','']],
+  be:[['du','Làm trọn tủ','Chưa xây bệ'],['canh','Đã xây bệ, chỉ lắp khung hộc và cánh','Bớt 600.000đ/m'],['thung','Đã xây bệ, làm thùng lắp thiết bị','Bớt 300.000đ/m']]
+};
+const O=['ten','sdt','diachi','nv','ghichu','mota'];
+const aoMoi=()=>({r:'',c:'',s:'',n:'1',l:'dac',canh:''});
+const giMoi=()=>({l:'0',c:'',k:'0',nk:'',ph:false,n:'1'});
+const TAB=[['bep','Tủ bếp'],['ao','Tủ quần áo'],['gi','Giường'],['tk','Theo thiết kế']];
+const moi=()=>({loai:'dac',khung:'trang',canh:'don',hau:'0',be:'du',tren:[''],duoi:[''],pk:{},hang:{},ten:'',sdt:'',diachi:'',nv:'',ghichu:'',tab:'bep',dv:'mm',coc:true,ao:[aoMoi()],gi:[giMoi()],mota:'',tk:{r:'',c:'',s:''},vl:{}});
+let S=moi();
+// Số dưới 20 (hoặc dưới 10 khi chọn cm) luôn hiểu là mét
+const doMet=t=>{t=String(t).trim().toLowerCase();const dv=(t.match(/(mm|cm|m)$/)||[])[1]||S.dv;t=t.replace(/[a-z\s]/g,'');if(/^\d{1,2}\.\d{3}$/.test(t)&&dv==='mm')t=t.replace('.','');const v=parseFloat(t.replace(',','.'));if(!(v>0))return 0;if(v<(dv==='cm'?10:20))return v;return dv==='m'?(v<1000?v/100:v/1000):dv==='cm'?v/100:v/1000};
+const cong=a=>a.reduce((s,t)=>s+doMet(t),0);
+function tinh(){
+  const eco=S.loai==='eco', goc=eco?CAI_DAT.eco:CAI_DAT.dac[S.khung][S.canh][+S.hau], nua=goc/2, tr=cong(S.tren), du=cong(S.duoi), be=eco&&S.be==='thung'?'du':S.be;
+  const loai=eco?'Ecoplast, hậu alu 3 ly':'Nhựa đặc, khung '+(S.khung==='trang'?'trắng':'ghi')+', cánh '+(S.canh==='don'?'đơn sắc':'đa sắc / nhũ')+', hậu '+(S.hau==='0'?'alu 3 ly':'nhựa 8 ly');
+  const d=[];let bep=0,ao=0,tk=0;
+  if(tr)d.push(['Tủ trên',so(tr)+' m × '+tien(nua)+'/m',tr*nua,{dv:'m dài',sl:tr,g:nua,q:'Cao 800, sâu 350mm'}]);
+  if(du){const g=nua-CAI_DAT.be[be];d.push(['Tủ dưới'+(be==='du'?'':be==='canh'?(eco?' (bệ xây sẵn, chỉ lắp cánh)':' (bệ xây sẵn, khung hộc và cánh)'):' (bệ xây sẵn, làm thùng)'),so(du)+' m × '+tien(g)+'/m',du*g,{dv:'m dài',sl:du,g,q:'Cao 800, sâu '+(eco?550:580)+'mm'}])}
+  for(const [id,t,g] of CAI_DAT.phuKien){const n=S.pk[id]||0;if(n){const h=S.hang[id]||Object.keys(g)[0];d.push([t.includes(h)?t:t+' '+h,n+' × '+tien(g[h]),n*g[h],{dv:'cái',sl:n,g:g[h],q:t.includes(h)?'':'Hãng '+h,t}])}}
+  bep=d.length;const nhom=bep?[['Tủ bếp'+(tr||du?': '+loai:''),d.splice(0)]]:[];
+  const da=[];S.ao.forEach((t,i)=>{const w=doMet(t.r),h=doMet(t.c);if(!w||!h)return;const [,ten,gia]=CAI_DAT.tuAo.find(x=>x[0]===t.l)||CAI_DAT.tuAo[0],n=Math.max(1,parseInt(t.n)||1),m=w*h*n;ao+=m;da.push(['Tủ quần áo '+(i+1)+', '+ten,`${so(w)} × ${so(h)}${doMet(t.s)?' × sâu '+so(doMet(t.s)):''} m${n>1?', '+n+' tủ':''}${parseInt(t.canh)?', '+parseInt(t.canh)+' cánh':''} = ${so(m)} m²`+(gia?' × '+tien(gia)+'/m²':''),gia?m*gia:null,{dv:'m²',sl:m,g:gia,q:`${so(w)} × ${so(h)}${doMet(t.s)?' × '+so(doMet(t.s)):''} m${parseInt(t.canh)?', '+parseInt(t.canh)+' cánh':''}${n>1?', '+n+' tủ':''}`}])});if(da.length)nhom.push(['Tủ quần áo',da]);
+  const G=CAI_DAT.giuong,dg=[];let gi=0;S.gi.forEach((t,i)=>{if(t.c==='')return;gi=1;const L=G.loai[+t.l],n=Math.max(1,parseInt(t.n)||1),nk=Math.max(0,parseInt(t.nk)||0),g=L.gia[+t.c]?.[+t.k]??null,ten='Giường '+G.co[+t.c]+'mm, '+G.kieu[+t.k].toLowerCase();
+    dg.push([ten,L.ten+(g?', '+n+' × '+tien(g):', '+n+' cái'),g===null?null:g*n,{dv:'cái',sl:n,g,q:L.ten}]);
+    if(nk)dg.push(['Ngăn kéo giường',nk*n+' × '+tien(L.nganKeo),nk*n*L.nganKeo,{dv:'cái',sl:nk*n,g:L.nganKeo,q:''}]);
+    if(t.ph){const p=G.phan[+t.c];dg.push(['Đổi phản nhựa đặc than tre màu trắng',n+' × '+tien(p),n*p,{dv:'cái',sl:n,g:p,q:'Cộng thêm'}])}});
+  if(dg.length)nhom.push(['Giường',dg]);
+  const dt=[],[a,b2,c2]=[S.tk.r,S.tk.c,S.tk.s].map(doMet),kt=[a&&'rộng '+so(a),b2&&'cao '+so(b2),c2&&'sâu '+so(c2)].filter(Boolean).join(' × ');
+  for(const [id,t,dv,g] of CAI_DAT.vatLieu){const n=parseFloat(String(S.vl[id]||'').replace(',','.'))||0;if(n>0)dt.push([t,so(n)+' '+dv+(g?' × '+tien(g):''),g?n*g:null,{dv,sl:n,g,q:''}])}
+  if(S.mota.trim()||kt||dt.length){tk=1;if(!dt.length)dt.push(['Tính theo vật liệu sử dụng','Xưởng bóc tách từ bản vẽ',null,{dv:'',sl:'',g:null,q:'Bóc tách theo bản vẽ'}]);nhom.push(['Theo thiết kế'+(S.mota.trim()?': '+S.mota.trim():'')+(kt?' ('+kt+' m)':''),dt])}
+  const het=nhom.flatMap(x=>x[1]);
+  return {loai,nhom,d:het,tr,du,bep,ao,gi,tk,cho:het.some(x=>x[2]===null),tong:het.reduce((s,x)=>s+(x[2]||0),0)};
+}
+function veTu(w,h,n,chu){
+  const H=190,sc=Math.min(600/w,H/h),W=w*sc,hh=h*sc,x=360-W/2,y=22,b=W/n;let s=`<rect x="${x}" y="${y}" width="${W}" height="${hh}" rx="3" fill="#f4f6f3"/>`;
+  for(let i=0;i<n;i++)s+=`<rect x="${x+i*b+3}" y="${y+4}" width="${Math.max(2,b-6)}" height="${hh-8}" rx="2" fill="${i%2?'#b7dcc4':'#cfe9d8'}"/><rect x="${x+i*b+(i%2?9:b-13)}" y="${y+hh*.44}" width="4" height="${hh*.14}" rx="2" fill="#0b5a2b"/>`;
+  return s+(chu?`<text x="360" y="${y+hh+28}" text-anchor="middle" fill="#fff" font-size="22" font-weight="800">${chu}</text>`:'');
+}
+function veGiuong(){
+  const t=S.gi.find(t=>t.c!=='')||{c:'3',k:'0',nk:'2'},k=+t.k,dai=[1.9,1.9,2,2,2.2][+t.c],sc=230,w=dai*sc,x=360-w/2,san=205,bet=k>2,h=bet?34:.35*sc,y=san-h,dau=k!==2&&k!==3,n=bet?0:Math.min(4,parseInt(t.nk)||0),c1=+t.l>1?'#b98a5a':'#e3c9a4',c2=+t.l>1?'#9a6f43':'#cbab80';
+  let s=`<path d="M40 ${san}H680" stroke="#fff" stroke-opacity=".35" stroke-width="2"/>`;
+  if(dau)s+=k===1?`<rect x="${x-34}" y="${san-(bet?.7:.96)*sc*.82}" width="40" height="${(bet?.7:.96)*sc*.82}" rx="8" fill="${c2}"/><rect x="${x-6}" y="${san-.96*sc*.78}" width="14" height="${.4*sc}" rx="6" fill="#f0e6d8"/>`:`<rect x="${x-14}" y="${san-(bet?.62:.96*.82)*sc}" width="16" height="${(bet?.62:.96*.82)*sc}" rx="3" fill="${c2}"/>`;
+  s+=`<rect x="${x+6}" y="${y-34}" width="${w-12}" height="36" rx="12" fill="#f7faf8"/><rect x="${x+20}" y="${y-52}" width="78" height="24" rx="11" fill="#dcf3e4"/><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="4" fill="${c1}"/>`;
+  for(let i=0;i<n;i++){const b=(w-20)/n;s+=`<rect x="${x+10+i*b+4}" y="${y+22}" width="${b-8}" height="${h-32}" rx="4" fill="${c2}"/><rect x="${x+10+i*b+b/2-16}" y="${y+34}" width="32" height="5" rx="2" fill="#17211c"/>`}
+  return s+`<text x="360" y="238" text-anchor="middle" fill="#fff" font-size="22" font-weight="${S.gi.some(t=>t.c!=='')?800:600}">${S.gi.some(t=>t.c!=='')?CAI_DAT.giuong.co[+t.c]+' mm':'Chọn cỡ giường để tính tiền'}</text>`;
+}
+function ve(k){
+  if(S.tab==='gi'){$('pic').innerHTML=veGiuong();return}
+  if(S.tab!=='bep'){const t=S.tab==='ao'?(S.ao.find(t=>doMet(t.r)&&doMet(t.c))||{}):S.tk,w=doMet(t.r),h=doMet(t.c),c=parseInt(t.canh);
+    $('pic').innerHTML=w&&h?veTu(w,h,Math.min(20,c>0?c:Math.max(1,Math.round(w/.42))),so(w)+' × '+so(h)+' m'):`<g opacity=".45">${veTu(2.4,2.2,6,'')}</g><text x="360" y="240" text-anchor="middle" fill="#fff" font-size="22" font-weight="600">Nhập rộng và cao để xem hình tủ</text>`;return}
+  const W=720,mx=Math.max(k.tr,k.du,2.4),sc=600/mx,x0=60,khung=S.loai==='dac'&&S.khung==='ghi'?'#8d9692':'#f4f6f3',c1=S.loai==='eco'?'#b98a5a':S.canh==='da'?'#c0a3d8':'#cfe9d8',c2=S.loai==='eco'?'#a87a4b':S.canh==='da'?'#ab8bc7':'#b7dcc4';
+  const hop=(m,y,h)=>{if(!m)return '';const w=m*sc,n=Math.max(1,Math.round(m/.45)),b=w/n;let s=`<rect x="${x0}" y="${y}" width="${w}" height="${h}" rx="3" fill="${khung}"/>`;for(let i=0;i<n;i++)s+=`<rect x="${x0+i*b+3}" y="${y+4}" width="${Math.max(2,b-6)}" height="${h-8}" rx="2" fill="${i%2?c2:c1}"/>`;return s};
+  const thuoc=(m,y)=>m?`<path d="M${x0} ${y}h${m*sc}M${x0} ${y-6}v12M${x0+m*sc} ${y-6}v12" stroke="#fff" stroke-width="2" fill="none"/><rect x="${x0+m*sc/2-46}" y="${y-14}" width="92" height="28" fill="var(--deep)"/><text x="${x0+m*sc/2}" y="${y+7}" text-anchor="middle" fill="#fff" font-size="22" font-weight="800">${so(m)} m</text>`:'';
+  const trong=!k.tr&&!k.du;
+  $('pic').innerHTML=trong?`<g opacity=".45">${hop(2.4,34,70)}${hop(2.4,140,80)}</g><text x="360" y="127" text-anchor="middle" fill="#fff" font-size="22" font-weight="600">Nhập số đo để xem hình tủ</text>`
+    :thuoc(k.tr,18)+hop(k.tr,38,68)+(k.du?`<rect x="${x0-5}" y="136" width="${k.du*sc+10}" height="8" fill="#17211c"/>`:'')+hop(k.du,144,68)+thuoc(k.du,232);
+}
+function nut(){for(const g in NHOM){let ds=NHOM[g];if(g==='be'&&S.loai==='eco')ds=[ds[0],['canh','Đã xây bệ, chỉ lắp cánh','Bớt 600.000đ/m']];$(g).innerHTML=ds.map(([v,t,p])=>`<button type="button" data-g="${g}" data-v="${v}" aria-pressed="${S[g]===v}"><b>${t}</b>${p?`<small>${p}</small>`:''}</button>`).join('')}
+  $('dac').hidden=S.loai==='eco';$('spec').textContent='Kích thước chuẩn: tủ trên cao 800, sâu 350mm; tủ dưới cao 800, sâu '+(S.loai==='eco'?550:580)+'mm. Bản lề giảm chấn inox 304, bảo hành 1 năm.'}
+function oDo(){for(const g of['tren','duoi'])$(g).innerHTML=S[g].map((v,i)=>`<div><input id="${g}-${i}" data-do="${g}" data-i="${i}" inputmode="decimal" autocomplete="off" aria-label="${g==='tren'?'Tủ trên':'Tủ dưới'}, cạnh ${i+1}" placeholder="Cạnh ${i+1}" value="${esc(v)}"><output id="o-${g}-${i}"></output></div>`).join('')}
+function tabs(){const k=tinh();$('tab').innerHTML=TAB.map(([v,t])=>`<button type="button" role="tab" id="t-${v}" data-tab="${v}" aria-selected="${S.tab===v}">${t}<small${k[v]?'':' hidden'}>Đã điền</small></button>`).join('');for(const [v] of TAB)$('p-'+v).hidden=S.tab!==v;$('dv').style.display=$('dvl').style.display=S.tab==='gi'?'none':''}
+function ao(){$('dsao').innerHTML=S.ao.map((t,i)=>`<div class="tu"><header>Tủ ${i+1}${S.ao.length>1?`<button type="button" data-xoa="${i}">Xóa</button>`:''}</header><div class="pick" style="margin-top:8px">${CAI_DAT.tuAo.map(([v,n,g])=>`<button type="button" data-aol="${v}" data-i="${i}" aria-pressed="${t.l===v}"><b>${n}</b><small>${g?tien(g)+'/m²':CHO}</small></button>`).join('')}</div><div class="ba">${[['r','Rộng'],['c','Cao'],['s','Sâu'],['canh','Số cánh'],['n','Số tủ']].map(([f,n])=>`<div><label class="lab" for="ao-${i}-${f}">${n}</label><input id="ao-${i}-${f}" data-ao="${f}" data-i="${i}" inputmode="decimal" autocomplete="off" value="${esc(t[f])}"></div>`).join('')}</div><p id="aom-${i}"></p></div>`).join('')}
+function gi(){const G=CAI_DAT.giuong,ch=(d,v)=>d.map((x,i)=>`<option value="${i}"${String(i)===v?' selected':''}>${x}</option>`).join('');
+  $('dsgi').innerHTML=S.gi.map((t,i)=>`<div class="tu"><header>Giường ${i+1}${S.gi.length>1?`<button type="button" data-xoagi="${i}">Xóa</button>`:''}</header><label class="lab" for="gi-${i}-l">Loại nhựa</label><select id="gi-${i}-l" data-gi="l" data-i="${i}">${ch(G.loai.map(x=>x.ten),t.l)}</select><label class="lab" for="gi-${i}-c">Cỡ giường (mm)</label><select id="gi-${i}-c" data-gi="c" data-i="${i}"><option value="">Chọn cỡ giường</option>${ch(G.co,t.c)}</select><label class="lab" for="gi-${i}-k">Kiểu giường</label><select id="gi-${i}-k" data-gi="k" data-i="${i}">${ch(G.kieu,t.k)}</select><div class="ba" style="grid-template-columns:repeat(2,minmax(0,1fr));margin-top:6px"><div><label class="lab" for="gi-${i}-nk">Số ngăn kéo</label><input id="gi-${i}-nk" data-gi="nk" data-i="${i}" inputmode="numeric" autocomplete="off" placeholder="0" value="${esc(t.nk)}"></div><div><label class="lab" for="gi-${i}-n">Số giường</label><input id="gi-${i}-n" data-gi="n" data-i="${i}" inputmode="numeric" autocomplete="off" value="${esc(t.n)}"></div></div><label class="tick" for="gi-${i}-ph"><input type="checkbox" id="gi-${i}-ph" data-gi="ph" data-i="${i}"${t.ph?' checked':''}><span><b>Đổi phản nhựa đặc than tre trắng</b><small id="gip-${i}"></small></span></label><p id="gim-${i}"></p></div>`).join('')}
+function tk(){$('tkdo').innerHTML=[['r','Rộng'],['c','Cao'],['s','Sâu']].map(([f,n])=>`<div><label class="lab" for="tk-${f}">${n}</label><input id="tk-${f}" data-tk="${f}" inputmode="decimal" autocomplete="off" value="${esc(S.tk[f])}"></div>`).join('');$('vatlieu').innerHTML=CAI_DAT.vatLieu.map(([id,t,dv,g])=>`<div class="vl"><label for="vl-${id}"><b>${t}</b><small>${g?tien(g)+'/'+dv:CHO}</small></label><input id="vl-${id}" data-vl="${id}" inputmode="decimal" autocomplete="off" placeholder="0" value="${esc(S.vl[id]||'')}"><span>${dv}</span></div>`).join('')}
+function pk(){$('phukien').innerHTML=CAI_DAT.phuKien.map(([id,t,g])=>{const h=S.hang[id]||Object.keys(g)[0],n=S.pk[id]||0,k=Object.keys(g);return `<div class="pk"><b>${t}</b><div class="qty"><button type="button" data-pk="${id}" data-n="-1" aria-label="Bớt ${t}">−</button><output>${n}</output><button type="button" data-pk="${id}" data-n="1" aria-label="Thêm ${t}">+</button></div>${k.length>1?`<select id="h-${id}" data-hang="${id}" aria-label="Hãng ${t}">${k.map(x=>`<option value="${x}"${x===h?' selected':''}>${x}: ${tien(g[x])}</option>`).join('')}</select>`:`<span>${tien(g[h])}</span>`}</div>`}).join('')}
+function tongKet(){
+  const k=tinh();ve(k);
+  for(const g of['tren','duoi'])S[g].forEach((v,i)=>{const m=doMet(v),e=$(`o-${g}-${i}`);if(e)e.textContent=m?'= '+so(m)+' m':''});
+  S.ao.forEach((t,i)=>{const m=doMet(t.r)*doMet(t.c);$('aom-'+i).textContent=m?`${so(doMet(t.r))} × ${so(doMet(t.c))} = ${so(m)} m² mặt tủ${doMet(t.s)?', sâu '+so(doMet(t.s))+' m':''}`:''});
+  {const a=['r','c','s'].map(f=>doMet(S.tk[f]));$('tkm').textContent=a.some(Boolean)?'= '+a.map((x,i)=>x?['rộng ','cao ','sâu '][i]+so(x):'').filter(Boolean).join(' × ')+' m':''}
+  S.gi.forEach((t,i)=>{const G=CAI_DAT.giuong,L=G.loai[+t.l],g=t.c===''?0:L.gia[+t.c]?.[+t.k]??null;$('gip-'+i).textContent=t.c===''?'Cộng thêm tùy cỡ giường':'Cộng thêm '+tien(G.phan[+t.c]);$('gim-'+i).textContent=t.c===''?'':'Giá giường: '+(g===null?CHO:tien(g))+'. Ngăn kéo '+tien(L.nganKeo)+'/cái.'});
+  $('cocm').textContent=!S.coc?'Bỏ tích: báo giá không ghi đặt cọc':k.tong&&!k.cho?'Cọc '+tien(k.tong*CAI_DAT.coc/100):'Bỏ tích nếu khách không cần cọc';
+  $('tong').textContent=k.tong||!k.cho?tien(k.tong):CHO;$('met').textContent=k.cho&&k.tong?'Chưa gồm mục chờ giá':'Tạm tính';
+  $('bang').innerHTML=k.d.length?k.nhom.map(([t,ds])=>`<tr><td colspan="2"><b>${esc(t)}</b></td></tr>`+ds.map(([a,b,c])=>`<tr><td>${a}<small>${b}</small></td><td>${c===null?CHO:tien(c)}</td></tr>`).join('')).join('')+`<tr class="t"><td>Tổng cộng</td><td>${k.tong||!k.cho?tien(k.tong):CHO}</td></tr>`+(k.cho&&k.tong?'<tr><td colspan="2">Tổng chưa gồm các mục xưởng báo giá sau.</td></tr>':''):'<tr><td>Chưa có số đo. Điền kích thước tủ ở trên để tính tiền.</td></tr>';
+  try{localStorage.setItem(KHOA,JSON.stringify(S))}catch(e){}
+}
+function tat(){nut();oDo();pk();ao();gi();tk();tabs();O.forEach(i=>$(i).value=S[i]);$('coc').checked=S.coc;tongKet()}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.tab){S.tab=d.tab;tabs();tongKet();$('t-'+d.tab).focus()}
+  else if(d.xoa){S.ao.splice(+d.xoa,1);ao();tongKet()}
+  else if(d.xoagi){S.gi.splice(+d.xoagi,1);gi();tongKet()}
+  else if(b.id==='themgi'){if(S.gi.length<10){S.gi.push(giMoi());gi();tongKet();$(`gi-${S.gi.length-1}-l`).focus()}}
+  else if(b.id==='themao'){if(S.ao.length<10){S.ao.push(aoMoi());ao();tongKet();$(`ao-${S.ao.length-1}-r`).focus()}}
+  else if(d.aol){S.ao[+d.i].l=d.aol;ao();tongKet();document.querySelector(`[data-aol="${d.aol}"][data-i="${d.i}"]`).focus()}
+  else if(d.g){S[d.g]=d.v;if(S.loai==='eco'&&S.be==='thung')S.be='du';nut();tongKet();document.querySelector(`[data-g="${d.g}"][data-v="${d.v}"]`).focus()}
+  else if(d.add){if(S[d.add].length<4){S[d.add].push('');oDo();tongKet();$(d.add+'-'+(S[d.add].length-1)).focus()}}
+  else if(d.pk){S.pk[d.pk]=Math.max(0,Math.min(20,(S.pk[d.pk]||0)+ +d.n));b.parentNode.querySelector('output').textContent=S.pk[d.pk];tongKet()}
+});
+document.addEventListener('input',e=>{const t=e.target;if(t.dataset.do)S[t.dataset.do][+t.dataset.i]=t.value;else if(t.dataset.ao)S.ao[+t.dataset.i][t.dataset.ao]=t.value;else if(t.dataset.gi)S.gi[+t.dataset.i][t.dataset.gi]=t.type==='checkbox'?t.checked:t.value;else if(t.dataset.tk)S.tk[t.dataset.tk]=t.value;else if(t.dataset.vl)S.vl[t.dataset.vl]=t.value;else if(t.dataset.hang)S.hang[t.dataset.hang]=t.value;else if(t.id==='coc')S.coc=t.checked;else if(O.includes(t.id))S[t.id]=t.value;else return;$('loi').textContent='';tongKet()});
+document.addEventListener('change',()=>{const k=tinh();for(const [v] of TAB)$('t-'+v).querySelector('small').hidden=!k[v]});
+function chu(k){
+  const n=new Date(),p=x=>String(x).padStart(2,'0');
+  return ['BÁO GIÁ - NỘI THẤT NHỰA HOÀNG GIANG',`Ngày ${p(n.getDate())}/${p(n.getMonth()+1)}/${n.getFullYear()} ${p(n.getHours())}:${p(n.getMinutes())}`,'','Khách: '+S.ten.trim(),'SĐT: '+S.sdt.trim(),S.diachi.trim()&&'Địa chỉ: '+S.diachi.trim(),S.nv.trim()&&'Nhân viên: '+S.nv.trim(),'',...k.nhom.flatMap(([t,ds])=>['* '+t,...ds.map(([a,b,c])=>`- ${a}: ${b}${c===null?' (chờ báo giá)':' = '+tien(c)}`),'']),'TỔNG TẠM TÍNH: '+(k.tong||!k.cho?tien(k.tong)+(k.cho?' (chưa gồm mục chờ báo giá)':''):'chờ xưởng báo giá'),cauCoc(k),S.ghichu.trim()&&'Ghi chú: '+S.ghichu.trim()].filter(x=>x!==false&&x!==0&&(x||x==='')).join('\n').replace(/\n{3,}/g,'\n\n');
+}
+const chep=async()=>{try{await navigator.clipboard.writeText($('noidung').value);return true}catch(e){$('noidung').focus();$('noidung').select();try{return document.execCommand('copy')}catch(_){return false}}};
+const maSo=()=>{const n=new Date(),p=x=>String(x).padStart(2,'0');return {so:'BG-'+n.getFullYear()+p(n.getMonth()+1)+p(n.getDate())+'-'+p(n.getHours())+p(n.getMinutes()),ngay:p(n.getDate())+'/'+p(n.getMonth()+1)+'/'+n.getFullYear()}};
+const giuongGC=()=>{const c=S.gi.filter(t=>t.c!==''),a=[c.some(t=>+t.k<3)&&'giường cao 350mm (không tính loại bệt)',c.some(t=>+t.l>1&&+t.k!==2&&+t.k<3)&&'đầu giường Ecoplast cao 960mm',c.some(t=>!t.ph)&&'phản MDF 17mm lõi xanh chống ẩm'].filter(Boolean).join(', ');return a?a[0].toUpperCase()+a.slice(1)+'.':''};
+const cauCoc=k=>{if(!S.coc)return 'Thanh toán đủ tiền hàng trước khi nhận hàng.';
+  const p=CAI_DAT.coc,c=Math.round(k.tong*p/100);return `Đặt cọc trước ${p}% tiền hàng${k.tong&&!k.cho?' ('+tien(c)+')':''}. Thanh toán hết số tiền còn lại${k.tong&&!k.cho?' ('+tien(k.tong-c)+')':''} trước khi nhận hàng.`};
+function duLieu(k){
+  const ho=S.loai==='eco'?'Tủ bếp Ecoplast: cánh dày 15mm cắt vát, hậu alu 3 ly, bản lề giảm chấn inox 304 bảo hành 1 năm.':'Tủ bếp nhựa đặc: cốt trắng Casa Wood, cánh acrylic ADL 1 mặt cốt nhựa đặc, bản lề giảm chấn inox 304 bảo hành 1 năm.';
+  const bepDac=S.loai==='dac'&&(k.tr>0||k.du>0),acr=bepDac||parseFloat(String(S.vl.canhacr||'').replace(',','.'))>0,A=CAI_DAT.acrylic;
+  return {ct:CAI_DAT.congTy,...ma,khuyenNghi:acr?[...A.khuyenNghi,...(bepDac&&S.canh==='da'?A.nhu:[])]:[],kh:{ten:S.ten.trim(),sdt:S.sdt.trim(),diaChi:S.diachi.trim(),nhanVien:S.nv.trim()},
+    nhom:k.nhom.map(([t,ds])=>[t,ds.map(([ten,,c,m])=>({ten:m.t||ten,quyCach:m.q,dv:m.dv,sl:m.sl===''?'':so(m.sl),gia:m.g,tien:c}))]),tong:k.tong,choGia:k.cho,bangChu:docTien(k.tong),
+    ghiChu:[k.tr||k.du?ho:'',giuongGC(),...CAI_DAT.ghiChuPDF,cauCoc(k),...(acr?A.ghiChu:[]),S.ghichu.trim()&&'Yêu cầu của khách: '+S.ghichu.trim()].filter(Boolean)};
+}
+const napTV=(()=>{let p;const js=u=>new Promise((a,b)=>{const e=document.createElement('script');e.src=u;e.onload=a;e.onerror=b;document.body.append(e)});return()=>p||(p=(async()=>{await js('thu-vien/jspdf.js');await js('thu-vien/autotable.js');await js('thu-vien/phong-chu.js');await js('thu-vien/pdf.js')})().catch(e=>{p=null;throw e}))})();
+let tep=null,luu=null,ma=maSo();
+const trongClaude=!!window.claude?.use;
+if(trongClaude)window.claude.use('downloads').then(x=>luu=x);
+$('taipdf').onclick=async()=>{
+  if(!tep)return $('tt').textContent='File PDF chưa tạo xong, bấm lại sau vài giây.';
+  if(trongClaude){if(!luu)return $('tt').textContent='Trang xem thử này chưa tải được file. Dùng link chính thức để tải PDF.';
+    try{await luu.save({filename:tep.name,data:tep});$('tt').textContent='Đã tải PDF.'}catch(e){$('tt').textContent='Chưa tải được PDF. Bấm lại để thử.'}return}
+  const a=document.createElement('a');a.href=URL.createObjectURL(tep);a.download=tep.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000);$('tt').textContent='Đã tải PDF. Mở Zalo rồi gửi kèm file này.';
+};
+$('guipdf').onclick=async()=>{try{await navigator.share({files:[tep],title:'Báo giá Hoàng Giang'})}catch(e){if(e.name!=='AbortError')$('tt').textContent='Máy này chưa gửi thẳng được. Bấm Tải báo giá PDF.'}};
+async function taoTep(k){
+  tep=null;$('guipdf').hidden=true;$('tt').textContent='Đang tạo file PDF...';
+  try{await napTV();const q=duLieu(k),ten=S.ten.trim().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/Đ/g,'D').replace(/[^A-Za-z0-9]+/g,'-').replace(/^-|-$/g,'');
+    tep=new File([taoPDF(q)],q.so+(ten?'-'+ten:'')+'.pdf',{type:'application/pdf'});$('tt').textContent='File PDF đã sẵn sàng.';
+    try{$('guipdf').hidden=trongClaude||!navigator.canShare?.({files:[tep]})}catch(e){}$('taipdf').classList.toggle('alt',!$('guipdf').hidden);
+  }catch(e){$('tt').textContent='Chưa tạo được PDF. Đóng lại rồi bấm Gửi báo giá lần nữa.'}
+}
+setTimeout(()=>napTV().catch(()=>{}),1500);
+$('mozalo').href='https://zalo.me/'+CAI_DAT.zalo;
+$('gui').onclick=async()=>{
+  const k=tinh(),loi=(t,i)=>{$('loi').textContent=t;$(i).focus();$(i).scrollIntoView({block:'center'})};
+  if(!k.d.length)return loi('Chưa có số đo hoặc phụ kiện để báo giá.','t-'+S.tab);
+  if(!S.ten.trim())return loi('Điền họ tên khách trước khi gửi.','ten');
+  if(!/^(\+?84|0)\d{9}$/.test(S.sdt.replace(/[\s.\-]/g,'')))return loi('Số điện thoại chưa đúng, cần đủ 10 số.','sdt');
+  ma=maSo();$('noidung').value=chu(k);let ok=false;
+  if(CAI_DAT.mayChu){const b=$('gui');b.disabled=true;b.textContent='Đang gửi...';
+    try{const r=await fetch(CAI_DAT.mayChu,{method:'POST',body:JSON.stringify({viec:'baoGia',so:ma.so,ten:S.ten,sdt:S.sdt,diaChi:S.diachi,nhanVien:S.nv,ghiChu:S.ghichu,muc:k.nhom.map(x=>x[0]).join('; '),metTren:k.tr,metDuoi:k.du,m2TuAo:k.ao,chiTiet:k.nhom,choGia:k.cho,tong:k.tong,datCoc:S.coc,noiDung:$('noidung').value})});ok=(await r.json()).ok===true}catch(e){}
+    b.disabled=false;b.textContent='Gửi báo giá'}
+  const c=ok||await chep();
+  $('hop-t').textContent=ok?'Đã gửi báo giá':'Báo giá đã xong';
+  $('hop-p').textContent=ok?'Hoàng Giang đã nhận được và sẽ gọi lại. Anh chị tải PDF để lưu lại nhé.':'Tải PDF rồi gửi qua Zalo '+CAI_DAT.zalo.replace(/(\d{4})(\d{3})(\d{3})/,'$1 $2 $3')+(c?', hoặc dán bản chữ đã sao chép.':'.');
+  $('hop').showModal();taoTep(k);
+};
+$('chep').onclick=async()=>{$('chep').textContent=await chep()?'Đã sao chép':'Giữ vào khung trên để sao chép';setTimeout(()=>$('chep').textContent='Sao chép dạng chữ',2500)};
+$('dong').onclick=()=>$('hop').close();
+const nap=d=>{if(d&&typeof d==='object'&&Array.isArray(d.tren)&&Array.isArray(d.duoi)){S={...moi(),...d};if(!Array.isArray(S.ao)||!S.ao.length)S.ao=[aoMoi()];if(!Array.isArray(S.gi)||!S.gi.length)S.gi=[giMoi()];if(!TAB.some(x=>x[0]===S.tab))S.tab='bep';if(!NHOM.loai.some(x=>x[0]===S.loai))S.loai='dac'}};
+const start=d=>{try{nap(JSON.parse(localStorage.getItem(KHOA)))}catch(e){}nap(d&&d.S);tat()};
+window.claude?.hot?.snapshot?.(()=>({S}));
+if(window.claude?.hot?.ready)window.claude.hot.ready(start);else start(window.claude?.hot?.data);
+}
+</script>
+</body>
+</html>
