@@ -19,6 +19,7 @@ p{margin:0}button,input,select,textarea{font:inherit;color:inherit}
 </style>
 </head>
 <body>
+<a id="mochrome" hidden>Bấm vào đây để mở bằng Chrome</a>
 <style>
 header{background:var(--deep);color:#fff;padding:22px 0 0}
 header h1{font-size:clamp(30px,7vw,42px);margin:4px 0 6px}
@@ -96,7 +97,7 @@ input,textarea{width:100%;min-height:52px;padding:10px 14px;border:2px solid var
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:0 14px}
 .tick{display:flex;gap:14px;align-items:center;min-height:60px;margin-top:16px;padding:12px 14px;border:2px solid var(--line);border-radius:14px;cursor:pointer}.tick:has(:checked){border-color:var(--go);background:var(--mint)}
 .tick input{flex:none;width:28px;height:28px;min-height:0;margin:0;accent-color:var(--go)}.tick small{display:block;color:var(--soft);font-size:14px}
-.db{width:100%;min-height:52px;margin-top:12px;padding:8px 14px;border:2px solid var(--line);border-radius:14px;background:var(--field);font-weight:600;cursor:pointer}.db[hidden]{display:none}
+.db{width:100%;min-height:52px;margin-top:12px;padding:8px 14px;border:2px solid var(--line);border-radius:14px;background:var(--field);font-weight:600;cursor:pointer}.db[hidden],#mochrome[hidden]{display:none}#mochrome{display:block;padding:14px;background:#fff3cd;color:#5c4300;font-weight:600;text-align:center;text-decoration:underline}
 #loi{color:var(--red);font-weight:600;min-height:24px;margin-top:10px}
 </style>
 <section><h2>Thông tin liên hệ</h2>
@@ -320,6 +321,12 @@ async function taoTep(k){
   }catch(e){$('tt').textContent='Chưa tạo được PDF. Đóng lại rồi bấm Gửi báo giá lần nữa.'}
 }
 setTimeout(()=>napTV().catch(()=>{}),1500);
+/* Mở trong Zalo hoặc app khác trên Android: tự chuyển sang Chrome. Gọi qua khung ẩn, app không cho thì form vẫn dùng bình thường và còn nút bấm */
+if(/android/i.test(navigator.userAgent)&&/zalo|; wv\)/i.test(navigator.userAgent)&&/^https:$/.test(location.protocol)&&window.top===window){
+  const u=location.host+location.pathname,y='intent://'+u+'#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url='+encodeURIComponent('https://'+u)+';end';
+  $('mochrome').href=y;$('mochrome').hidden=false;let da=false;try{da=sessionStorage.getItem('chrome');sessionStorage.setItem('chrome','1')}catch(e){}
+  if(!da){const f=document.createElement('iframe');f.hidden=true;f.src=y;document.body.append(f);setTimeout(()=>f.remove(),3000)}
+}
 $('mozalo').href='https://zalo.me/'+CAI_DAT.zalo;
 $('gui').onclick=async()=>{
   const k=tinh(),loi=(t,i)=>{$('loi').textContent=t;$(i).focus();$(i).scrollIntoView({block:'center'})};
