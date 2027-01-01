@@ -350,7 +350,7 @@ function lamLai(){const b=$('lamlai');if(tinh().d.length&&!henXoa){b.textContent
   clearTimeout(henXoa);henXoa=0;b.textContent='Làm lại từ đầu';S.gio=[];S.kemHinh=false;Object.assign(S,mucRong());soatAo();tat();$('loi').textContent='';$('giot').textContent='Đã xóa hết các món. Thông tin khách vẫn giữ.';lenDau()}
 /* ---------- Hình tủ 3D ---------- */
 let mo3=0,song=null,mayAnh=null,viTri=0,henV=0;
-const nap3D=(()=>{let p;return()=>p||(p=new Promise((a,b)=>{const e=document.createElement('script');e.src='thu-vien/ve3d.js?v=23';e.onload=a;e.onerror=b;document.body.append(e)}).catch(e=>{p=null;throw e}))})();
+const nap3D=(()=>{let p;return()=>p||(p=new Promise((a,b)=>{const e=document.createElement('script');e.src='thu-vien/ve3d.js?v=24';e.onload=a;e.onerror=b;document.body.append(e)}).catch(e=>{p=null;throw e}))})();
 const gioi=(x,a,b)=>Math.min(b,Math.max(a,x)),goiVan={},vanMa=c=>{const i=timMa(c);return i>=0&&i<SO_HINH?c:''},moVan=async c=>{if(!c.van)return c;const n=Math.floor(timMa(c.van)/12);try{return {...c,van:(await (goiVan[n]||(goiVan[n]=fetch('thu-vien/van/g'+n+'.json').then(r=>r.json()).catch(e=>{delete goiVan[n];throw e}))))[c.van]}}catch(e){return {...c,van:'',mau:MAU[timMa(c.van)][2]}}},mm=x=>Math.round(x*1000);
 // chân tủ: thanh chân 7cm + tấm đáy (20mm, ECO+ 18mm)
 const matTamDay=t=>.07+dayTam(t);
@@ -360,10 +360,12 @@ const dayTam=t=>t.l==='ECO+'?.018:.02;
 const hutDinh=t=>t.kieu==='lua'?.015:.06;
 // khe cánh mở và ngăn kéo dương: cánh cách cánh 2mm; cánh đầu, cánh cuối cách mép ngoài hồi 4mm (ECO+ 2mm)
 const KHE_GIUA=.002,kheMep=t=>t.l==='ECO+'?.002:.004;
+// cánh phủ lên hồi giữa mỗi bên: tấm 20mm phủ 9mm, ECO+ 18mm phủ 7,5mm; phần còn lại là khe giữa hai cánh tại hồi đó
+const phuGiua=t=>t.l==='ECO+'?.0075:.009,kheHoi=t=>dayTam(t)-2*phuGiua(t);
 // số cánh của từng khoang
 function chiaCanh(v,n,w){const mep=[0,...v,w],kh=v.length+1;if(n<kh)return [n];const so=Array(kh).fill(1);for(let q=n-kh;q>0;q--){let b=0;for(let i=1;i<kh;i++)if((mep[i+1]-mep[i])/so[i]>(mep[b+1]-mep[b])/so[b]+.001)b=i;so[b]++}return so}
 // bề rộng mặt cánh phủ trên khoang i
-const phuMat=(t,v,i,w)=>(i<v.length?v[i]-KHE_GIUA/2:w-kheMep(t))-(i?v[i-1]+KHE_GIUA/2:kheMep(t));
+const phuMat=(t,v,i,w)=>(i<v.length?v[i]-kheHoi(t)/2:w-kheMep(t))-(i?v[i-1]+kheHoi(t)/2:kheMep(t));
 // bề rộng thật của từng cánh mở
 function rongCanh(t,g,w){const so=chiaCanh(g.v,soCanhVe(t,w),w),v=so.length>g.v.length?g.v:[];return so.flatMap((m,i)=>Array(m).fill((phuMat(t,v,i,w)-(m-1)*KHE_GIUA)/m))}
 const soCanhVe=t=>{const lua=t.kieu==='lua',it=lua?2:1;return gioi(parseInt(t.canh)||Math.max(it,Math.round(rongNhap(t)/(lua?.9:.5))),it,20)};
@@ -374,7 +376,7 @@ const cotNk=(k,l)=>k.cot||Math.max(1,Math.round(l/.5));
 /* Trả về cách chia khoang theo mét: tự chia, hoặc theo phần khách đã chỉnh (co giãn theo số đo tủ) */
 function trongAo(t,w,h){const n=soCanhVe(t,w),tong=soNk(t).c||t.kieu==='ko'||t.nk!==''?soNk(t).chinh:n;let v,k;
   if(t.trong){const a=w/t.trong.w,b=h/t.trong.h;v=t.kieu==='mo'&&t.trong.so?(t.trong.so.reduce((p,q)=>p+q,0)===n?viTriHoi(t,t.trong.so,w):chiaDeu(t,t.trong.v.length+1,w)):t.trong.v.map(x=>x*a);k=t.trong.k.map(x=>({ke:x.ke.map(y=>gioi(y*b,matTamDay(t)+dayTam(t)/2,h-hutDinh(t)-dayTam(t)*1.5)),treo:!!x.treo,nk:x.nk??null,cot:x.cot||null}))}
-  else{const kh=t.kieu==='lua'?n:t.kieu==='ko'?Math.max(1,Math.round(w/.9)):Math.ceil(n/2);v=Array.from({length:kh-1},(_,i)=>t.kieu==='mo'?kheMep(t)-KHE_GIUA/2+(i+1)*2*(w-2*kheMep(t)+KHE_GIUA)/n:(i+1)*w/kh);k=Array.from({length:kh},()=>({ke:[],treo:false,nk:null}))}
+  else{const kh=t.kieu==='lua'?n:t.kieu==='ko'?Math.max(1,Math.round(w/.9)):Math.ceil(n/2);v=Array.from({length:kh-1},(_,i)=>(i+1)*w/kh);if(t.kieu==='mo')v=viTriHoi(t,Array.from({length:kh},(_,i)=>Math.min(2,n-2*i)),w);k=Array.from({length:kh},()=>({ke:[],treo:false,nk:null}))}
   const rong=k.map((_,i)=>lotLong(t,{v},i,w));chiaNk(k,rong,tong,soNk(t).c);
   if(!t.trong){const noc=h>1.95||haiTang(t)?nocTu(t,h):h;k.forEach((x,i)=>{const yk=matTamDay(t)+(x.nk?Math.ceil(x.nk/cotNk(x,rong[i]))*.2:0);if(i%2)for(let y=yk+.36;y<noc-.2;y+=.36)x.ke.push(y);else x.treo=true;if(noc<h)x.ke.push(noc)})}
   return {v,k}}
@@ -383,10 +385,10 @@ const nocTu=(t,h)=>h-hutDinh(t)-(haiTang(t)?caoTren(t,h)+.019:.42);
 function canhNoc(t){if(!t.trong||!haiTang(t))return;const g=suaTrong(t),y=nocTu(t,g.h);g.k.forEach(k=>{const o=thuTu(k.ke),duoi=o.length>1?k.ke[o[1]]+dayTam(t)+HO:0;if(!o.length)k.ke.push(y);else if(y>duoi)k.ke[o[0]]=y})}
 // phần thân tủ, không tính kệ hở ở đầu tủ
 // Tủ cánh mở: số rộng khách nhập là tổng bề rộng các cánh. Phủ bì = tổng cánh + khe giữa các cánh + hai mép hồi
-const rongNhap=t=>gioi((doMet(t.r)||2.4)-rongKe(t),.3,9),phuBi=t=>rongNhap(t)+(t.kieu==='mo'?2*kheMep(t)+(soCanhVe(t)-1)*KHE_GIUA:0);
+const rongNhap=t=>gioi((doMet(t.r)||2.4)-rongKe(t),.3,9),tongKhe=(t,n,kh)=>2*kheMep(t)+(n<kh?(n-1)*KHE_GIUA:(n-kh)*KHE_GIUA+(kh-1)*kheHoi(t)),phuBi=t=>{if(t.kieu!=='mo')return rongNhap(t);const n=soCanhVe(t);return rongNhap(t)+tongKhe(t,n,t.trong?t.trong.v.length+1:Math.ceil(n/2))};
 const doTu=t=>[phuBi(t),gioi(doMet(t.c)||2.4,.4,4)];
 // đặt hồi giữa để mọi cánh rộng bằng nhau, so = số cánh của từng khoang
-function viTriHoi(t,so,w){const n=so.reduce((a,b)=>a+b,0),b=(w-2*kheMep(t)+KHE_GIUA)/n;let c=0;return so.slice(0,-1).map(m=>kheMep(t)-KHE_GIUA/2+(c+=m)*b)}
+function viTriHoi(t,so,w){const n=so.reduce((a,b)=>a+b,0),b=(w-tongKhe(t,n,so.length))/n,r=[];let x=kheMep(t);so.slice(0,-1).forEach(m=>{x+=m*b+(m-1)*KHE_GIUA;r.push(x+kheHoi(t)/2);x+=kheHoi(t)});return r}
 // lấy bản chỉnh riêng để sửa
 function suaTrong(t){const [w,h]=doTu(t),g=trongAo(t,w,h);t.trong={w,h,v:g.v,k:g.k};return ghiSo(t)}
 // nhớ cách chia nếu các cánh đang rộng bằng nhau, để đổi số đo hay loại nhựa thì vẫn bằng nhau
@@ -406,11 +408,11 @@ function doiKe(t,i,j,x){const g=suaTrong(t),D=dayTam(t),ke=g.k[i].ke,o=thuTu(ke)
 // gõ số: các vách bên dưới dời theo để giữ nguyên khoảng cách, hết chỗ thì dồn lại sát đáy
 function datKe(t,i,j,x){const g=suaTrong(t),D=dayTam(t),ke=g.k[i].ke,o=thuTu(ke),q=o.indexOf(j),n=o.length,day=matDay(t,g,i),tr=mepTren(t,g,i,j,g.h),thap=r=>day+HO+D/2+(n-1-r)*(D+HO),moi=Math.max(thap(q),tr-D/2-Math.max(HO,x)),lech=moi-ke[j];
   for(let r=q;r<n;r++)ke[o[r]]=Math.max(thap(r),ke[o[r]]+lech)}
-const hienDo=m=>S.dv==='mm'?String(Math.round(m*1000)):S.dv==='cm'?String(Math.round(m*1000)/10).replace('.',','):String(Math.round(m*1000)/1000).replace('.',',');
+const hienDo=m=>S.dv==='mm'?so(Math.round(m*10000)/10):S.dv==='cm'?so(Math.round(m*10000)/100):so(Math.round(m*10000)/10000);
 const docDo=x=>{const v=parseFloat(String(x).replace(/\s/g,'').replace(/^(\d{1,2})\.(\d{3})$/,'$1$2').replace(',','.'));return v>0?v/(S.dv==='mm'?1000:S.dv==='cm'?100:1):0};
 function ghiDai(t,g,i,w){const m=new Map;daiNk(t,g,i,w).forEach(x=>{const d=S.dv==='mm'?so(Math.round(x*10000)/10):hienDo(x);m.set(d,[(m.get(d)?.[0]||0)+1,x>.5005])});return [...m].map(([d,[n,x]])=>`${n} ngăn dài ${d} ${S.dv==='m'?'mét':S.dv}${x?' (mỗi ngăn tính bằng 2)':''}`).join(', ')}
 const PHU={ctr:(t,h)=>caoTren(t,h),kr:t=>rongKe(t),td:t=>gioi(t.td,.1,1.8)};
-function taCanh(t){const [w,h]=doTu(t),m=new Map;rongCanh(t,trongAo(t,w,h),w).forEach(x=>{const d=so(Math.round(x*10000)/10);m.set(d,(m.get(d)||0)+1)});return `Cánh thật: ${[...m].map(([d,n])=>n+' cánh rộng '+d+'mm').join(', ')}. Khe giữa cánh ${KHE_GIUA*1000}mm, cách mép hồi đầu và hồi cuối ${kheMep(t)*1000}mm. Số rộng đã nhập là tổng cánh, phủ bì thân tủ ${so(Math.round(w*10000)/10)}mm. Hồi đầu, hồi cuối cánh phủ ${Math.round((dayTam(t)-kheMep(t))*1000)}mm, hồi giữa phủ ${Math.round((dayTam(t)-KHE_GIUA)*500)}mm mỗi bên.`}
+function taCanh(t){const [w,h]=doTu(t),m=new Map;rongCanh(t,trongAo(t,w,h),w).forEach(x=>{const d=so(Math.round(x*10000)/10);m.set(d,(m.get(d)||0)+1)});return `Cánh thật: ${[...m].map(([d,n])=>n+' cánh rộng '+d+'mm').join(', ')}. Khe giữa cánh ${KHE_GIUA*1000}mm, cách mép hồi đầu và hồi cuối ${kheMep(t)*1000}mm. Số rộng đã nhập là tổng cánh, phủ bì thân tủ ${so(Math.round(w*10000)/10)}mm. Hồi đầu, hồi cuối cánh phủ ${Math.round((dayTam(t)-kheMep(t))*1000)}mm, hồi giữa phủ ${so(phuGiua(t)*1000)}mm mỗi bên.`}
 function veDang(t,bt,h){const i=viTri,af=(f,v,on,b)=>`<button type="button" data-aof="${f}" data-v="${v}" data-i="${i}" aria-pressed="${on}"><b>${b}</b></button>`,o=(k,l)=>`<div class="hq"><label for="tr-t-${k}">${l}</label><input id="tr-t-${k}" data-trv="t:${k}" inputmode="decimal" autocomplete="off" value="${hienDo(PHU[k](t,h))}"></div>`,dem=(k,l)=>`<div class="hq"><b>${l}</b><span class="qty">${bt(k+':-1','−','aria-label="Bớt: '+l+'"')}<output>${t[k]}</output>${bt(k+':1','+','aria-label="Thêm: '+l+'"')}</span></div>`;
   return (t.kieu==='mo'?`<p class="note" id="tr-canh">${taCanh(t)}</p><span class="lab">Chia cánh</span><div class="pick">${af('tang','1',t.tang!=='2','Cánh suốt')+af('tang','2',t.tang==='2','Cánh trên và dưới')}</div>${haiTang(t)?o('ctr','Cánh trên cao'):''}
   <span class="lab">Nẹp đỉnh</span><div class="pick">${af('nep','1',t.nep==='1','Có nẹp')+af('nep','0',t.nep!=='1','Không nẹp')}</div>
@@ -429,7 +431,7 @@ function veTrong(t){const [w,h]=doTu(t),g=trongAo(t,w,h),cb=t.kieu==='mo'?chiaCa
 function chiaDeu(t,kh,w){const n=soCanhVe(t);if(t.kieu!=='mo'||n<kh)return Array.from({length:kh-1},(_,q)=>(q+1)*w/kh);return viTriHoi(t,Array.from({length:kh},(_,i)=>Math.floor(n/kh)+(i<n%kh?1:0)),w)}
 function bamTrong(a){const t=S.ao[viTri],[v,i,d]=a.split(':');if(v==='kd'||v==='kn'){t[v]=gioi(t[v]+ +i,0,v==='kd'?8:5);return}if(v==='goc'){t.trong=null;t.nhan={};if(soNk(t).chinh<soNk(t).c)t.nk='';return}
   const g=suaTrong(t),I=+i;
-  if(v==='kh'){const n=gioi(g.k.length+I,1,12);if(n===g.k.length||g.w/n<.17)return;if(I>0)g.k.push({ke:g.h>1.95||haiTang(t)?[nocTu(t,g.h)]:[],treo:true,nk:0});else g.k.pop();g.v=chiaDeu(t,n,g.w)}
+  if(v==='kh'){const n=gioi(g.k.length+I,1,12);if(n===g.k.length||g.w/n<.17)return;if(I>0)g.k.push({ke:g.h>1.95||haiTang(t)?[nocTu(t,g.h)]:[],treo:true,nk:0});else g.k.pop();g.v=Array(n-1).fill(0);g.w=phuBi(t);g.v=chiaDeu(t,n,g.w)}
   if(v==='deu')g.v=chiaDeu(t,g.k.length,g.w);
   if(v==='cb'){const so=chiaCanh(g.v,soCanhVe(t),g.w);if(so.length!==g.k.length)return;so[I]=gioi(so[I]+ +d,1,3);t.canh=String(so.reduce((a,b)=>a+b,0));g.w=phuBi(t);g.v=viTriHoi(t,so,g.w)}
   if(v==='treo')g.k[I].treo=!g.k[I].treo;
@@ -442,7 +444,7 @@ function bamTrong(a){const t=S.ao[viTri],[v,i,d]=a.split(':');if(v==='kd'||v==='
 function nhapTrong(e){const t=S.ao[viTri],[v,i,j]=e.dataset.trv.split(':'),x=docDo(e.value),I=+i;if(x&&v==='t'){t[i]=x;if(i==='ctr')canhNoc(t)}else if(x){const g=suaTrong(t);if(v==='n')datKe(t,I,+j,x);else if(I<g.v.length)doiVach(t,I,(I?g.v[I-1]+dayTam(t)/2:dayTam(t))+x+dayTam(t)/2);else doiVach(t,I-1,g.w-dayTam(t)-x-dayTam(t)/2)}tongKet();
   const [w,h]=doTu(t),g=trongAo(t,w,h);if($('tr-canh'))$('tr-canh').textContent=taCanh(t);$('vo').querySelectorAll('[data-trv]').forEach(o=>{if(o===document.activeElement&&o!==e)return;const [v,i,j]=o.dataset.trv.split(':');o.value=hienDo(v==='t'?PHU[i](t,h):v==='w'?lotLong(t,g,+i,w):cachTren(t,g,+i,+j,h))})}
 function hinhAo(t){const [w,h]=doTu(t),ko=t.kieu==='ko',canh=ko?1:soCanhVe(t,w),d=gioi(sauAo(t)||.6,.2,1.2);
-  return {loai:'ao',soCanh:chiaCanh(trongAo(t,w,h).v,canh,w),km:kheMep(t),kg:KHE_GIUA,nkd:t.nkk==='duong',nkv:t.nkt==='vat',day:dayTam(t),hut:hutDinh(t),w,h,d,canh,kieu:t.kieu,trong:trongAo(t,w,h),nhan:t.nhan||{},van:vanMa(t.ma),ten:'Tủ quần áo '+KIEU_AO[t.kieu]+', nhựa '+t.l+mauAo(t),hai:haiTang(t)?caoTren(t,h):0,nep:t.kieu==='mo'&&t.nep==='1',tay:t.tay,td:gioi(t.td,.1,1.8),kb:coKe(t)?{ben:t.kb,r:rongKe(t),dot:t.kd,nk:t.kn}:null,so:(t.kieu==='mo'?'Phủ bì ':'')+`${mm(w+rongKe(t))} × ${mm(h)} × ${mm(d)}mm`+(ko?'':`, ${canh} cánh${soNk(t).chinh?', ngăn kéo '+tenNk(t):''}`)+(coKe(t)?', có kệ hở':'')}}
+  return {loai:'ao',soCanh:chiaCanh(trongAo(t,w,h).v,canh,w),km:kheMep(t),kg:KHE_GIUA,khh:kheHoi(t),nkd:t.nkk==='duong',nkv:t.nkt==='vat',day:dayTam(t),hut:hutDinh(t),w,h,d,canh,kieu:t.kieu,trong:trongAo(t,w,h),nhan:t.nhan||{},van:vanMa(t.ma),ten:'Tủ quần áo '+KIEU_AO[t.kieu]+', nhựa '+t.l+mauAo(t),hai:haiTang(t)?caoTren(t,h):0,nep:t.kieu==='mo'&&t.nep==='1',tay:t.tay,td:gioi(t.td,.1,1.8),kb:coKe(t)?{ben:t.kb,r:rongKe(t),dot:t.kd,nk:t.kn}:null,so:(t.kieu==='mo'?'Phủ bì ':'')+`${mm(w+rongKe(t))} × ${mm(h)} × ${mm(d)}mm`+(ko?'':`, ${canh} cánh${soNk(t).chinh?', ngăn kéo '+tenNk(t):''}`)+(coKe(t)?', có kệ hở':'')}}
 function hinhBep(){let tr=cong(S.tren),du=cong(S.duoi);if(!tr&&!du)tr=du=2.4;const eco=S.loai==='eco',c=eco?S.maeco:S.ma;
   return {loai:'bep',nhan:S.nhan||{},tren:gioi(tr,0,9),duoi:gioi(du,0,9),sauDuoi:eco?.55:.58,van:vanMa(c),mau:eco?'#b98a5a':'#e9ecea',bong:!eco,mauKhung:eco?null:{sang:'#b4bbb8',toi:'#5d6562'}[S.khung]||'#f1f1ee',ten:'Tủ bếp '+(eco?'Ecoplast':'nhựa đặc, cánh acrylic')+(c?', mã '+c:''),so:[tr&&'tủ trên '+mm(tr)+'mm',du&&'tủ dưới '+mm(du)+'mm'].filter(Boolean).join(', ')}}
 // kệ hở bên phải thì nhìn từ bên phải để thấy lòng kệ
