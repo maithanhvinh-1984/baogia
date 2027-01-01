@@ -350,7 +350,7 @@ function lamLai(){const b=$('lamlai');if(tinh().d.length&&!henXoa){b.textContent
   clearTimeout(henXoa);henXoa=0;b.textContent='Làm lại từ đầu';S.gio=[];S.kemHinh=false;Object.assign(S,mucRong());soatAo();tat();$('loi').textContent='';$('giot').textContent='Đã xóa hết các món. Thông tin khách vẫn giữ.';lenDau()}
 /* ---------- Hình tủ 3D ---------- */
 let mo3=0,song=null,mayAnh=null,viTri=0,henV=0;
-const nap3D=(()=>{let p;return()=>p||(p=new Promise((a,b)=>{const e=document.createElement('script');e.src='thu-vien/ve3d.js?v=25';e.onload=a;e.onerror=b;document.body.append(e)}).catch(e=>{p=null;throw e}))})();
+const nap3D=(()=>{let p;return()=>p||(p=new Promise((a,b)=>{const e=document.createElement('script');e.src='thu-vien/ve3d.js?v=26';e.onload=a;e.onerror=b;document.body.append(e)}).catch(e=>{p=null;throw e}))})();
 const gioi=(x,a,b)=>Math.min(b,Math.max(a,x)),goiVan={},vanMa=c=>{const i=timMa(c);return i>=0&&i<SO_HINH?c:''},moVan=async c=>{if(!c.van)return c;const n=Math.floor(timMa(c.van)/12);try{return {...c,van:(await (goiVan[n]||(goiVan[n]=fetch('thu-vien/van/g'+n+'.json').then(r=>r.json()).catch(e=>{delete goiVan[n];throw e}))))[c.van]}}catch(e){return {...c,van:'',mau:MAU[timMa(c.van)][2]}}},mm=x=>Math.round(x*1000);
 // chân tủ: thanh chân 7cm + tấm đáy (20mm, ECO+ 18mm)
 const matTamDay=t=>.07+dayTam(t);
@@ -360,8 +360,8 @@ const dayTam=t=>t.l==='ECO+'?.018:.02;
 const hutDinh=t=>t.kieu==='lua'?.015:.06;
 // khe cánh mở và ngăn kéo dương: cánh cách cánh 2mm; cánh đầu, cánh cuối cách mép ngoài hồi 4mm (ECO+ 2mm)
 const KHE_GIUA=.002,kheMep=t=>t.l==='ECO+'?.002:.004;
-// cánh phủ lên hồi giữa mỗi bên: tấm 20mm phủ 9mm, ECO+ 18mm phủ 7,5mm; phần còn lại là khe giữa hai cánh tại hồi đó
-const phuGiua=t=>t.l==='ECO+'?.0075:.009,kheHoi=t=>dayTam(t)-2*phuGiua(t);
+// cánh phủ lên hồi giữa mỗi bên: tấm 20mm phủ 9mm, ECO+ 18mm phủ 8mm; còn lại khe 2mm
+const phuGiua=t=>t.l==='ECO+'?.008:.009,kheHoi=t=>dayTam(t)-2*phuGiua(t);
 // số cánh của từng khoang
 function chiaCanh(v,n,w){const mep=[0,...v,w],kh=v.length+1;if(n<kh)return [n];const so=Array(kh).fill(1);for(let q=n-kh;q>0;q--){let b=0;for(let i=1;i<kh;i++)if((mep[i+1]-mep[i])/so[i]>(mep[b+1]-mep[b])/so[b]+.001)b=i;so[b]++}return so}
 // bề rộng mặt cánh phủ trên khoang i
@@ -415,7 +415,7 @@ function ghiDai(t,g,i,w){const m=new Map;daiNk(t,g,i,w).forEach(x=>{const d=S.dv
 const PHU={cd:(t,h)=>caoDuoi(t,h),kr:t=>rongKe(t),td:t=>gioi(t.td,.1,1.8)};
 function taCanh(t){const [w,h]=doTu(t),m=new Map;rongCanh(t,trongAo(t,w,h),w).forEach(x=>{const d=so(Math.round(x*10000)/10);m.set(d,(m.get(d)||0)+1)});return `Cánh thật: ${[...m].map(([d,n])=>n+' cánh rộng '+d+'mm').join(', ')}. Khe giữa cánh ${KHE_GIUA*1000}mm, cách mép hồi đầu và hồi cuối ${kheMep(t)*1000}mm. Số rộng đã nhập là tổng cánh, phủ bì thân tủ ${so(Math.round(w*10000)/10)}mm. Hồi đầu, hồi cuối cánh phủ ${Math.round((dayTam(t)-kheMep(t))*1000)}mm, hồi giữa phủ ${so(phuGiua(t)*1000)}mm mỗi bên.`}
 function veDang(t,bt,h){const i=viTri,af=(f,v,on,b)=>`<button type="button" data-aof="${f}" data-v="${v}" data-i="${i}" aria-pressed="${on}"><b>${b}</b></button>`,o=(k,l)=>`<div class="hq"><label for="tr-t-${k}">${l}</label><input id="tr-t-${k}" data-trv="t:${k}" inputmode="decimal" autocomplete="off" value="${hienDo(PHU[k](t,h))}"></div>`,dem=(k,l)=>`<div class="hq"><b>${l}</b><span class="qty">${bt(k+':-1','−','aria-label="Bớt: '+l+'"')}<output>${t[k]}</output>${bt(k+':1','+','aria-label="Thêm: '+l+'"')}</span></div>`;
-  return (t.kieu==='mo'?`<p class="note" id="tr-canh">${taCanh(t)}</p><span class="lab">Chia tầng</span><div class="pick">${af('tg','1',!haiTang(t),'1 tầng, cánh suốt')+af('tg','2',haiTang(t),'2 tầng')}</div>${haiTang(t)?o('cd','Tầng dưới cao')+'<p class="note">Chỗ nối 2 tầng có thanh ốp 7cm phía ngoài, cánh trên cắt vát, hở 3cm.</p>':''}
+  return (t.kieu==='mo'?`<p class="note" id="tr-canh">${taCanh(t)}</p><span class="lab">Chia tầng</span><div class="pick">${af('tg','1',!haiTang(t),'1 tầng, cánh suốt')+af('tg','2',haiTang(t),'2 tầng')}</div>${haiTang(t)?o('cd','Tầng dưới cao')+'<p class="note">Thanh ốp 7cm phía ngoài, từ mép trên tầng dưới trở xuống. Cánh trên cắt vát, hở 3cm.</p>':''}
   <span class="lab">Nẹp đỉnh</span><div class="pick">${af('nep','1',t.nep==='1','Có nẹp')+af('nep','0',t.nep!=='1','Không nẹp')}</div>
   <span class="lab">Màu tay nắm</span><div class="pick">${af('tay','den',t.tay!=='vang','Đen')+af('tay','vang',t.tay==='vang','Vàng')}</div>${o('td','Tay nắm cánh dài')}`:'')+`
   <span class="lab">Kệ hở bo tròn ở đầu tủ</span><div class="pick ba3">${Object.entries(KE_BEN).map(([k,x])=>af('kb',k,t.kb===k,x)).join('')}</div>${coKe(t)?o('kr','Kệ rộng')+dem('kd','Số đợt kệ')+dem('kn','Ngăn kéo dưới kệ')+'<p class="note">Bề rộng kệ nằm trong bề rộng cả tủ. Ngăn kéo dưới kệ được cộng vào số ngăn kéo để tính tiền.</p>':''}`}
