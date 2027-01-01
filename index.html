@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>Báo giá nội thất nhựa</title>
 <link rel="icon" href="thu-vien/logo.png"><meta property="og:title" content="Báo giá nội thất nhựa Hoàng Giang"><meta property="og:description" content="Chọn món, điền số đo, xem giá ngay"><meta property="og:image" content="https://maithanhvinh-1984.github.io/baogia/thu-vien/logo.png">
-<meta name="claude:search" content="Form báo giá tủ nhựa của Nội Thất Nhựa Hoàng Giang, gồm tủ bếp, tủ quần áo và giường. Người dùng nhập số đo, chọn vật liệu và phụ kiện, thấy tiền rồi gửi qua Zalo. Trang màu xanh lá, có hình tủ vẽ theo số đo và thanh tổng tiền ở đáy. Tên khác: máy tính giá tủ, cabinet and wardrobe quote calculator.">
+<meta name="claude:search" content="Form báo giá tủ nhựa của Nội Thất Nhựa Hoàng Giang, gồm tủ bếp, tủ quần áo, giường và tủ theo thiết kế của khách. Người dùng nhập số đo, chọn vật liệu và phụ kiện, thấy tiền rồi gửi qua Zalo. Trang màu xanh lá, có hình tủ vẽ theo số đo và thanh tổng tiền ở đáy. Tên khác: máy tính giá tủ, cabinet and wardrobe quote calculator.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&display=swap">
 <style>
@@ -47,7 +47,7 @@ section h2{margin-bottom:12px}
 .note{color:var(--soft);font-size:14px;margin-top:8px}
 </style>
 <style>
-#tab{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:18px}
+#tab{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:18px}
 #tab button{min-height:56px;padding:6px 4px;border:2px solid var(--line);border-radius:14px;background:var(--field);font-weight:600;line-height:1.2;cursor:pointer}
 #tab button[aria-selected=true]{background:var(--go);border-color:var(--go);color:var(--go-ink)}
 #tab small{display:block;font-weight:400;font-size:13px;margin-top:2px}
@@ -90,7 +90,7 @@ input,textarea{width:100%;min-height:52px;padding:10px 14px;border:2px solid var
 </div>
 <div id="p-ao"><section><h2>Tủ quần áo</h2><p class="note" style="margin:0 0 12px">Tính theo m² mặt tủ: rộng × cao. Cánh mở và cánh lùa cùng giá. Bản lề cánh mở bảo hành 10 năm.</p><div id="dsao"></div><button class="add" type="button" id="themao">+ Thêm tủ quần áo</button></section></div>
 <div id="p-gi"><section><h2>Giường</h2><p class="note" style="margin:0 0 12px">Giường cao 350mm (không tính loại bệt), phản MDF 17mm lõi xanh chống ẩm. Đầu giường Ecoplast cao 960mm.</p><div id="dsgi"></div><button class="add" type="button" id="themgi">+ Thêm giường</button></section></div>
-<div id="p-tk" hidden><section><h2>Tủ theo thiết kế của anh chị</h2>
+<div id="p-tk"><section><h2>Tủ theo thiết kế của anh chị</h2>
 <label class="lab" for="mota" style="margin-top:0">Anh chị cần làm gì?</label><textarea id="mota" rows="3" placeholder="Ví dụ: kệ tivi treo, tủ rượu, vách ốp, bàn học..."></textarea>
 <div class="ba" id="tkdo"></div><p id="tkm" class="note"></p>
 <span class="lab">Vật liệu sử dụng</span><p class="note" style="margin:0 0 6px">Biết số lượng thì điền. Chưa biết thì để trống, xưởng tính theo bản vẽ.</p><div id="vatlieu"></div>
@@ -237,7 +237,7 @@ const coNk=t=>t.nkk!=='khong'||coKe(t)&&t.kn>0,KE_BEN={khong:'Không có',trai:'
   // c: số ngăn có sẵn, sl: số ngăn sẽ làm, them: số ngăn tính thêm tiền
   soNk=t=>{const ko=t.kieu==='ko',c=ko?0:Math.max(0,parseInt(t.canh)||0),k=parseInt(t.nk),chinh=k>=0?k:c,nke=coKe(t)?t.kn:0,sl=chinh+nke;return {ko,c,chinh,sl,get them(){return !c||!(k>=0)&&!t.trong&&!nke?0:Math.max(0,sl-c,ngDai(t)-ngDai({...t,nk:'',kn:0,trong:t.trong&&{...t.trong,k:t.trong.k.map(k=>({...k,nk:null,nam:0,cot:null}))}}))},thieu:!ko&&!c&&(k>0||nke>0)}},sauAo=t=>t.sau==='khac'?doMet(t.s):+t.sau/100;
 const giMoi=()=>({l:'0',c:'',k:'0',nk:'',ph:false,n:'1'});
-const TAB=[['bep','Tủ bếp'],['ao','Tủ quần áo'],['gi','Giường']];
+const TAB=[['bep','Tủ bếp'],['ao','Tủ quần áo'],['gi','Giường'],['tk','Theo thiết kế']];
 const moi=()=>({nhan:{},gio:[],kemHinh:false,ma:'',maeco:'',loai:'dac',khung:'trang',canh:'don',hau:'0',be:'du',tren:[''],duoi:[''],pk:{},hang:{},ten:'',sdt:'',diachi:'',nv:'',ghichu:'',tab:'bep',dv:'mm',coc:true,ao:[aoMoi()],gi:[giMoi()],mota:'',tk:{r:'',c:'',s:''},vl:{}});
 let S=moi();
 // Số dưới 20 (hoặc dưới 10 khi chọn cm) luôn hiểu là mét
@@ -344,7 +344,7 @@ const lenDau=()=>$('tab').scrollIntoView({block:'start',behavior:'smooth'});
 function thieuCanh(){const i=S.ao.findIndex(t=>doMet(t.r)&&doMet(t.c)&&soNk(t).thieu);if(i<0)return false;if(S.tab!=='ao'){S.tab='ao';tabs();tongKet()}$('giot').textContent=$('loi').textContent='Điền số cánh tủ quần áo số '+(i+1)+' để tính ngăn kéo.';$('ao-'+i+'-canh').focus();$('ao-'+i+'-canh').scrollIntoView({block:'center'});return true}
 function chonThem(){const c=tinh1();if(!c.d.length){$('giot').textContent='Món này chưa có số đo. Điền xong rồi bấm Chọn thêm.';return}if(thieuCanh())return;if(S.gio.length>=20){$('giot').textContent='Một báo giá tối đa 20 món.';return}
   S.gio.push(layMuc());Object.assign(S,mucRong());soatAo();tat();$('giot').textContent='Đã thêm vào báo giá. Chọn tiếp món khác ở trên.';lenDau()}
-function suaMuc(i){const m=S.gio.splice(i,1)[0];if(tinh1().d.length)S.gio.push(layMuc());Object.assign(S,mucRong(),m);const x=tinh1();S.tab=x.bep?'bep':x.ao?'ao':x.gi?'gi':'bep';soatAo();tat();$('giot').textContent='';lenDau()}
+function suaMuc(i){const m=S.gio.splice(i,1)[0];if(tinh1().d.length)S.gio.push(layMuc());Object.assign(S,mucRong(),m);const x=tinh1();S.tab=x.bep?'bep':x.ao?'ao':x.gi?'gi':'tk';soatAo();tat();$('giot').textContent='';lenDau()}
 let henXoa=0;
 function lamLai(){const b=$('lamlai');if(tinh().d.length&&!henXoa){b.textContent='Bấm lần nữa để xóa hết';henXoa=setTimeout(()=>{henXoa=0;b.textContent='Làm lại từ đầu'},4000);return}
   clearTimeout(henXoa);henXoa=0;b.textContent='Làm lại từ đầu';S.gio=[];S.kemHinh=false;Object.assign(S,mucRong());soatAo();tat();$('loi').textContent='';$('giot').textContent='Đã xóa hết các món. Thông tin khách vẫn giữ.';lenDau()}
@@ -630,10 +630,7 @@ if(navigator.contacts&&navigator.contacts.select&&window.top===window){
 $('chep').onclick=async()=>{$('chep').textContent=await chep()?'Đã sao chép':'Giữ vào khung trên để sao chép';setTimeout(()=>$('chep').textContent='Sao chép dạng chữ',2500)};
 $('dong').onclick=()=>$('hop').close();
 $('bangve').addEventListener('close',()=>{oDo();ao();nut();tabs();tongKet()});$('bangma').addEventListener('close',()=>{maAo=-1});addEventListener('resize',()=>{if($('bangve').open)coVe()});
-// mục Theo thiết kế đã bỏ: xóa phần này trong bản nháp cũ để không còn lẫn vào báo giá
-function boThietKe(){const xoa=m=>Object.assign(m,{mota:'',tk:{r:'',c:'',s:''},vl:{}}),co=m=>[...(m.tren||[]),...(m.duoi||[]),...(m.ao||[]).map(t=>t.r),...(m.gi||[]).map(t=>t.c),...Object.values(m.pk||{}),...Object.values(m.hang||{})].some(x=>x&&x!=='0');
-  xoa(S);S.gio=(Array.isArray(S.gio)?S.gio:[]).filter(co).map(xoa)}
-const nap=d=>{if(d&&typeof d==='object'&&Array.isArray(d.tren)&&Array.isArray(d.duoi)){S={...moi(),...d};if(!Array.isArray(S.ao)||!S.ao.length)S.ao=[aoMoi()];if(!Array.isArray(S.gi)||!S.gi.length)S.gi=[giMoi()];if(!TAB.some(x=>x[0]===S.tab))S.tab='bep';boThietKe();if(!NHOM.loai.some(x=>x[0]===S.loai))S.loai='dac';if(!NHOM.khung.some(x=>x[0]===S.khung))S.khung=S.khung==='ghi'?'sang':'trang'}};
+const nap=d=>{if(d&&typeof d==='object'&&Array.isArray(d.tren)&&Array.isArray(d.duoi)){S={...moi(),...d};if(!Array.isArray(S.ao)||!S.ao.length)S.ao=[aoMoi()];if(!Array.isArray(S.gi)||!S.gi.length)S.gi=[giMoi()];if(!TAB.some(x=>x[0]===S.tab))S.tab='bep';if(!NHOM.loai.some(x=>x[0]===S.loai))S.loai='dac';if(!NHOM.khung.some(x=>x[0]===S.khung))S.khung=S.khung==='ghi'?'sang':'trang'}};
 const start=d=>{try{nap(JSON.parse(localStorage.getItem(KHOA)))}catch(e){}nap(d&&d.S);try{const j=localStorage.getItem(KHOA+'-gia');if(j){dungGia(JSON.parse(j));giaDang=j}}catch(e){}soatS();tat()};
 window.claude?.hot?.snapshot?.(()=>({S}));
 if(window.claude?.hot?.ready)window.claude.hot.ready(start);else start(window.claude?.hot?.data);
