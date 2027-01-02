@@ -378,9 +378,10 @@ function trongAo(t,w,h){const n=soCanhVe(t,w),tong=soNk(t).c||t.kieu==='ko'||t.n
   if(t.trong){const a=w/t.trong.w,b=h/t.trong.h;v=t.kieu==='mo'&&t.trong.so?(t.trong.so.reduce((p,q)=>p+q,0)===n?viTriHoi(t,t.trong.so,w):chiaDeu(t,t.trong.v.length+1,w)):t.trong.v.map(x=>x*a);k=t.trong.k.map(x=>({ke:x.ke.map(y=>gioi(y*b,matTamDay(t)+dayTam(t)/2,h-hutDinh(t)-dayTam(t)*1.5)).filter(y=>!haiTang(t)||Math.abs(y-caoDuoi(t,h))>dayTam(t)*1.5+.01),treo:!!x.treo,nam:x.nam||0,nk:x.nk??null,cot:x.cot||null}))}
   else{const kh=t.kieu==='lua'?n:t.kieu==='ko'?Math.max(1,Math.round(w/.9)):Math.ceil(n/2);v=Array.from({length:kh-1},(_,i)=>(i+1)*w/kh);if(t.kieu==='mo')v=viTriHoi(t,Array.from({length:kh},(_,i)=>Math.min(2,n-2*i)),w);k=Array.from({length:kh},()=>({ke:[],treo:false,nk:null}))}
   const rong=k.map((_,i)=>lotLong(t,{v},i,w));chiaNk(k,rong,tong,soNk(t).c);
-  if(!t.trong){const hai=haiTang(t),noc=hai?caoDuoi(t,h)-.1:h>1.95?nocTu(t,h):h;k.forEach((x,i)=>{const yk=matTamDay(t)+(x.nk?Math.ceil(x.nk/cotNk(x,rong[i]))*.2:0);if(i%2)for(let y=yk+.36;y<noc-.2;y+=.36)x.ke.push(y);else x.treo=true;if(noc<h&&!hai)x.ke.push(noc)})}
+  if(!t.trong){const hai=haiTang(t),noc=hai?caoDuoi(t,h)-.1:h>1.95?nocTu(t,h):h;k.forEach((x,i)=>{const yk=matTamDay(t)+(x.nk?Math.ceil(x.nk/cotNk(x,rong[i]))*.2:0);if(i%2)for(let y=yk+.36;y<noc-.2;y+=.36)x.ke.push(y);else x.treo=true;if(noc<h&&!hai)x.ke.push(noc);else if(!i){const y=hai?caoDuoi(t,h)-dayTam(t)*1.5-VACH1:nocTu(t,h);if(y>yk+.3)x.ke.push(y)}})}
   return {v,k}}
-const nocTu=(t,h)=>h-hutDinh(t)-.42;
+// vách mặc định cách mép dưới tấm phía trên 400mm
+const VACH1=.4,nocTu=(t,h)=>h-hutDinh(t)-dayTam(t)*1.5-VACH1;
 // phần thân tủ, không tính kệ hở ở đầu tủ
 // Tủ cánh mở: số rộng khách nhập là tổng bề rộng các cánh. Phủ bì = tổng cánh + khe giữa các cánh + hai mép hồi
 const rongNhap=t=>gioi((doMet(t.r)||2.4)-rongKe(t),.3,9),tongKhe=(t,n,kh)=>2*kheMep(t)+(n<kh?(n-1)*KHE_GIUA:(n-kh)*KHE_GIUA+(kh-1)*kheHoi(t)),phuBi=t=>{if(t.kieu!=='mo')return rongNhap(t);const n=soCanhVe(t);return rongNhap(t)+tongKhe(t,n,t.trong?t.trong.v.length+1:Math.ceil(n/2))};
