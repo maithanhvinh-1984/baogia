@@ -313,7 +313,6 @@ function tabs(){const k=tinh();$('tab').innerHTML=TAB.map(([v,t])=>`<button type
 function ao(){const nut=(i,f,v,on,b,p)=>`<button type="button" data-aof="${f}" data-v="${esc(v)}" data-i="${i}" aria-pressed="${on}"><b>${b}</b>${p?`<small>${p}</small>`:''}</button>`;
   $('dsao').innerHTML=S.ao.map((t,i)=>{const G=giaAo(t),ds=Object.keys(G);return `<div class="tu"><header>Tủ ${i+1}${S.ao.length>1?`<button type="button" data-xoa="${i}">Xóa</button>`:''}</header>
   <span class="lab">Kiểu cánh</span><div class="pick">${nut(i,'kieu','mo',t.kieu==='mo','Cánh mở','')+nut(i,'kieu','lua',t.kieu==='lua','Cánh lùa','')}</div>
-  <span class="lab">Kiểu ngăn kéo</span><div class="pick">${nut(i,'nkk','khong',t.nkk==='khong','Không ngăn kéo','')+nut(i,'nkk','am',t.nkk==='am','Ngăn kéo âm','Nằm trong tủ, sau cánh')+nut(i,'nkk','duong',t.nkk==='duong','Ngăn kéo dương','Mặt ngăn bằng mặt cánh')+`<span class="cn" data-cn="${i}"${coNk(t)?'':' hidden'}>`+nut(i,'nkt','tay',t.nkt!=='vat','Tay nắm','Nằm giữa ngăn, khe hở 2mm')+nut(i,'nkt','vat',t.nkt==='vat','Vát','Không tay nắm, hở trên 3cm')+'</span>'}</div>
   <span class="lab">Loại nhựa</span><div class="pick ba3">${CAI_DAT.tuAo.map(([n])=>nut(i,'l',n,t.l===n,esc(n),'')).join('')}</div>
   <span class="lab">Độ sâu tủ</span><div class="pick">${ds.map(k=>nut(i,'sau',k,t.sau===k,k+' cm',(x=>x===null?CHO:tien(x)+'/m²')(gia1Ao({...t,sau:k})))).join('')+nut(i,'sau','khac',t.sau==='khac','Sâu khác',CHO)}</div>
   <span class="lab">Màu tủ</span>${nutMau('data-mauao',i,t.ma)}
